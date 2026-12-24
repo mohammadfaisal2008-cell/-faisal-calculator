@@ -111,6 +111,7 @@ footer {
     <div class="display" id="display">0</div>
 
     <div class="buttons">
+        <button class="operator" onclick="squareRoot()">√</button>
         <button class="clear" onclick="clearDisplay()">AC</button>
         <button onclick="deleteLast()">DEL</button>
         <button class="operator" onclick="addOperator('%')">%</button>
@@ -220,7 +221,20 @@ function calculate() {
         deleteLast();
     }
     else if (key === "Escape") {
-        clearDisplay();}
+        clearDisplay();}function squareRoot() {
+    if (!expression) return;
+
+    const number = Number(expression);
+
+    if (number < 0 || !Number.isFinite(number)) {
+        display.textContent = "Invalid input";
+        expression = "";
+        return;
+    }
+
+    expression = String(Math.sqrt(number));
+    updateDisplay();
+    }
 });
 </script>
 
