@@ -4,628 +4,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>Faisal Calculator 3.0</title>
+<title>Faisal Calculator 4.0</title>
 
 <style>
 :root {
-    --bg:#090909;
-    --card:#151515;
-    --screen:#080808;
-    --text:#fff;
-    --muted:#999;
-    --border:#333;
-    --btn:#292929;
-    --red:#ff3030;
-    --operator:#851818;
-    --science:#422020;
+  --bg:#080808;
+  --panel:#151515;
+  --key:#252525;
+  --text:#ffffff;
+  --red:#ff3030;
+  --muted:#999;
 }
-
 body.light {
-    --bg:#ededed;
-    --card:#fff;
-    --screen:#f5f5f5;
-    --text:#171717;
-    --muted:#777;
-    --border:#ddd;
-    --btn:#e6e6e6;
-    --red:#d71920;
-    --operator:#f0caca;
-    --science:#ffe5e5;
+  --bg:#eeeeee;
+  --panel:#ffffff;
+  --key:#e5e5e5;
+  --text:#111;
+  --muted:#666;
 }
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
 body {
-    min-height:100vh;
-    padding:20px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-    transition:.25s;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding:20px 12px;
+  transition:.3s;
 }
-
-.calculator {
-    width:100%;
-    max-width:430px;
-    padding:22px;
-    border:1px solid var(--border);
-    border-radius:23px;
-    background:var(--card);
-    box-shadow:0 0 35px #ff202022;
+.container {max-width:480px;margin:auto}
+header {text-align:center;margin-bottom:18px}
+header h1 {color:var(--red);font-size:27px}
+header p {color:var(--muted);font-size:12px;margin-top:5px}
+.top {
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:12px;
 }
-
-.header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-}
-
-h2 {
-    color:var(--red);
-    font-size:20px;
-    letter-spacing:1.5px;
-}
-
-.theme {
-    padding:9px 12px;
-    height:auto;
-    font-size:13px;
-}
-
-.display {
-    background:var(--screen);
-    border:1px solid var(--border);
-    border-radius:14px;
-    min-height:110px;
-    padding:15px;
-    margin-bottom:15px;
-    text-align:right;
-    overflow-wrap:anywhere;
-}
-
-#previous {
-    color:var(--muted);
-    font-size:14px;
-    min-height:22px;
-}
-
-#current {
-    font-size:34px;
-    margin-top:12px;
-}
-
-.memory {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-    margin-bottom:10px;
-}
-
-.memory button {
-    height:38px;
-    font-size:13px;
-    background:var(--science);
-    color:var(--red);
-}
-
-.scientific {
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:8px;
-    margin-bottom:10px;
-}
-
-.buttons {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:9px;
-}
-
 button {
-    height:53px;
-    min-width:0;
-    border:0;
-    border-radius:11px;
-    background:var(--btn);
-    color:var(--text);
-    font-size:17px;
-    cursor:pointer;
-    transition:transform .12s,filter .12s;
+  border:0;cursor:pointer;color:var(--text);
+  background:var(--key);border-radius:10px;
+  padding:12px;font-size:15px;
 }
-
-button:active {
-    transform:scale(.94);
-    filter:brightness(1.2);
+button:active {transform:scale(.96)}
+.display {
+  background:var(--panel);border:1px solid #333;
+  border-radius:16px;padding:18px;margin-bottom:12px;
+  min-height:115px;overflow:hidden;
 }
-
-.operator {
-    background:var(--operator);
+#expression {
+  color:var(--muted);font-size:17px;
+  min-height:27px;text-align:right;overflow-wrap:anywhere;
 }
-
-.science button {
-    background:var(--science);
-    color:var(--red);
-    font-size:14px;
+#result {
+  color:var(--text);font-size:34px;
+  text-align:right;margin-top:10px;overflow-wrap:anywhere;
 }
-
-.clear {
-    background:#d32626;
-    color:white;
+.status {color:var(--red);font-size:11px;margin-top:8px}
+.grid {
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:8px;
 }
-
-.equal {
-    grid-column:span 2;
-    background:var(--red);
-    color:white;
-    font-weight:bold;
+.grid button {min-height:51px;font-weight:600}
+.red {background:var(--red);color:white}
+.operator {color:var(--red)}
+.wide {grid-column:span 2}
+.section {
+  background:var(--panel);padding:12px;
+  border-radius:14px;margin-top:13px;
 }
-
-.zero {
-    grid-column:span 2;
+.section h3 {font-size:13px;color:var(--red);margin-bottom:9px}
+.history-list {
+  max-height:150px;overflow:auto;
+  display:flex;flex-direction:column;gap:7px;
 }
-
-.history {
-    margin-top:20px;
-    padding-top:15px;
-    border-top:1px solid var(--border);
-}
-
-.history-head {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:10px;
-    color:var(--red);
-}
-
-.history-head button {
-    height:30px;
-    padding:0 10px;
-    font-size:12px;
-}
-
-#historyList {
-    max-height:130px;
-    overflow-y:auto;
-    color:var(--muted);
-    font-size:13px;
-}
-
 .history-item {
-    padding:8px 3px;
-    border-bottom:1px solid var(--border);
-    overflow-wrap:anywhere;
+  display:flex;justify-content:space-between;
+  gap:8px;text-align:left;font-size:12px;
 }
-
-.history-item:active {
-    color:var(--red);
-}
-
+.history-item span {overflow-wrap:anywhere}
 footer {
-    text-align:center;
-    color:var(--muted);
-    font-size:12px;
-    margin-top:20px;
+  text-align:center;color:var(--muted);
+  font-size:12px;margin:20px 0 5px;
 }
-
 @media(max-width:360px) {
-    .calculator {padding:14px;}
-    button {height:47px;font-size:15px;}
-    .scientific button {font-size:12px;}
+  .grid {gap:5px}
+  .grid button {padding:9px 3px;font-size:12px}
 }
 </style>
 </head>
 
 <body>
+<div class="container">
+<header>
+  <h1>FAISAL CALCULATOR</h1>
+  <p>4.0 PROFESSIONAL EDITION</p>
+</header>
 
-<div class="calculator">
+<div class="top">
+  <button onclick="toggleTheme()">☀ / 🌙 Theme</button>
+  <button onclick="clearHistory()">Clear History</button>
+</div>
 
-    <div class="header">
-        <h2>FAISAL CALCULATOR</h2>
-        <button class="theme" onclick="toggleTheme()">🌙</button>
-    </div>
+<div class="display">
+  <div id="expression">0</div>
+  <div id="result">0</div>
+  <div class="status" id="status">DEG | READY</div>
+</div>
 
-    <div class="display">
-        <div id="previous"></div>
-        <div id="current">0</div>
-    </div>
+<div class="grid">
+  <button onclick="clearAll()" class="red">AC</button>
+  <button onclick="backspace()">DEL</button>
+  <button onclick="append('%')" class="operator">%</button>
+  <button onclick="append('/')" class="operator">÷</button>
+  <button onclick="append('(')">(</button>
 
-    <div class="memory">
-        <button onclick="memoryClear()">MC</button>
-        <button onclick="memoryRecall()">MR</button>
-        <button onclick="memoryAdd()">M+</button>
-        <button onclick="memorySubtract()">M−</button>
-    </div>
+  <button onclick="append('7')">7</button>
+  <button onclick="append('8')">8</button>
+  <button onclick="append('9')">9</button>
+  <button onclick="append('*')" class="operator">×</button>
+  <button onclick="append(')')">)</button>
 
-    <div class="scientific">
-        <button onclick="scientific('sin')">sin</button>
-        <button onclick="scientific('cos')">cos</button>
-        <button onclick="scientific('tan')">tan</button>
-        <button onclick="scientific('log')">log</button>
-        <button onclick="scientific('ln')">ln</button>
+  <button onclick="append('4')">4</button>
+  <button onclick="append('5')">5</button>
+  <button onclick="append('6')">6</button>
+  <button onclick="append('-')" class="operator">−</button>
+  <button onclick="append('^')" class="operator">xʸ</button>
 
-        <button onclick="constant('pi')">π</button>
-        <button onclick="constant('e')">e</button>
-        <button onclick="scientific('sqrt')">√</button>
-        <button onclick="scientific('square')">x²</button>
-        <button onclick="scientific('inverse')">1/x</button>
+  <button onclick="append('1')">1</button>
+  <button onclick="append('2')">2</button>
+  <button onclick="append('3')">3</button>
+  <button onclick="append('+')" class="operator">+</button>
+  <button onclick="append('.')">.</button>
 
-        <button onclick="scientific('factorial')">n!</button>
-        <button onclick="scientific('abs')">|x|</button>
-        <button onclick="scientific('exp')">eˣ</button>
-        <button onclick="scientific('ten')">10ˣ</button>
-        <button onclick="scientific('negate')">±</button>
-    </div>
+  <button onclick="append('0')" class="wide">0</button>
+  <button onclick="append('00')">00</button>
+  <button onclick="calculate()" class="red">=</button>
+  <button onclick="append('π')">π</button>
 
-    <div class="buttons">
-        <button class="clear" onclick="clearAll()">AC</button>
-        <button onclick="deleteLast()">DEL</button>
-        <button onclick="percentage()">%</button>
-        <button class="operator" onclick="addOperator('/')">÷</button>
+  <button onclick="scientific('sin')">sin</button>
+  <button onclick="scientific('cos')">cos</button>
+  <button onclick="scientific('tan')">tan</button>
+  <button onclick="scientific('log')">log</button>
+  <button onclick="scientific('ln')">ln</button>
 
-        <button onclick="addBracket('(')">(</button>
-        <button onclick="addBracket(')')">)</button>
-        <button onclick="addOperator('^')">xʸ</button>
-        <button class="operator" onclick="addOperator('*')">×</button>
+  <button onclick="scientific('sqrt')">√</button>
+  <button onclick="scientific('square')">x²</button>
+  <button onclick="scientific('inverse')">1/x</button>
+  <button onclick="scientific('factorial')">n!</button>
+  <button onclick="append('e')">e</button>
 
-        <button onclick="addNumber('7')">7</button>
-        <button onclick="addNumber('8')">8</button>
-        <button onclick="addNumber('9')">9</button>
-        <button class="operator" onclick="addOperator('-')">−</button>
+  <button onclick="setAngle()" id="angleButton">DEG</button>
+  <button onclick="memory('MC')">MC</button>
+  <button onclick="memory('MR')">MR</button>
+  <button onclick="memory('M+')">M+</button>
+  <button onclick="memory('M-')">M-</button>
 
-        <button onclick="addNumber('4')">4</button>
-        <button onclick="addNumber('5')">5</button>
-        <button onclick="addNumber('6')">6</button>
-        <button class="operator" onclick="addOperator('+')">+</button>
+  <button onclick="copyResult()" class="wide">Copy Result</button>
+  <button onclick="negate()">±</button>
+  <button onclick="scientific('abs')">|x|</button>
+  <button onclick="scientific('exp')">eˣ</button>
+</div>
 
-        <button onclick="addNumber('1')">1</button>
-        <button onclick="addNumber('2')">2</button>
-        <button onclick="addNumber('3')">3</button>
-        <button onclick="addNumber('.')">.</button>
+<div class="section">
+  <h3>CALCULATION HISTORY</h3>
+  <div id="history" class="history-list">No history yet.</div>
+</div>
 
-        <button class="zero" onclick="addNumber('0')">0</button>
-        <button class="equal" onclick="calculate()">=</button>
-    </div>
-
-    <div class="history">
-        <div class="history-head">
-            <span>CALCULATION HISTORY</span>
-            <button onclick="clearHistory()">Clear</button>
-        </div>
-        <div id="historyList">No calculations yet</div>
-    </div>
-
-    <footer>Built by Faisal | Beyond Limits</footer>
-
+<footer>Built by Faisal | Beyond Limits</footer>
 </div>
 
 <script>
 let expression = "";
-let memory = 0;
+let memoryValue = 0;
+let angleMode = localStorage.getItem("faisalAngle") || "DEG";
+let history = JSON.parse(localStorage.getItem("faisalHistory4") || "[]");
 
-const current = document.getElementById("current");
-const previous = document.getElementById("previous");
-const historyList = document.getElementById("historyList");
+const expr = document.getElementById("expression");
+const result = document.getElementById("result");
+const statusText = document.getElementById("status");
 
 function update() {
-    current.textContent = expression || "0";
+  expr.textContent = expression || "0";
+  statusText.textContent = angleMode + " | " +
+    (expression ? "CALCULATING" : "READY");
+  try {
+    if(expression) {
+      let value = evaluate(expression);
+      result.textContent = format(value);
+    } else result.textContent = "0";
+  } catch {
+    result.textContent = " ";
+  }
 }
 
-function cleanNumber(n) {
-    if (!Number.isFinite(n)) throw Error("Math Error");
-    return String(Number(n.toPrecision(12)));
-}
-
-function addNumber(n) {
-    if (n === ".") {
-        const part = expression.split(/[+\-*/^()]/).pop();
-        if (part.includes(".")) return;
-        if (!part) expression += "0";
-    }
-    expression += n;
-    update();
-}
-
-function addOperator(op) {
-    if (!expression) {
-        if (op === "-") expression = "-";
-        else return;
-    } else if (/[+\-*/^.]$/.test(expression)) {
-        expression = expression.slice(0,-1) + op;
-        update();
-        return;
-    }
-
-    expression += op;
-    update();
-}
-
-function addBracket(b) {
-    expression += b;
-    update();
+function append(value) {
+  expression += value;
+  update();
 }
 
 function clearAll() {
-    expression = "";
-    previous.textContent = "";
-    update();
+  expression = "";
+  update();
 }
 
-function deleteLast() {
-    expression = expression.slice(0,-1);
-    update();
+function backspace() {
+  expression = expression.slice(0,-1);
+  update();
 }
 
-function factorial(n) {
-    if (!Number.isInteger(n) || n < 0 || n > 170)
-        throw Error("Invalid factorial");
-
-    let result = 1;
-    for (let i=2;i<=n;i++) result *= i;
-    return result;
+function format(n) {
+  if(!Number.isFinite(n)) throw Error("Math Error");
+  return Number(n.toPrecision(12)).toString();
 }
 
-// Safely parse arithmetic expressions without eval or Function.
 function evaluate(input) {
-    const tokens = input.match(
-        /\d*\.?\d+(?:e[+-]?\d+)?|[()+\-*/^]/gi
-    );
+  let tokens = input.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/^%πe]/g);
+  if(!tokens || tokens.join("") !== input.replace(/\s/g,""))
+    throw Error("Invalid");
 
-    if (!tokens || tokens.join("") !== input.replace(/\s/g,""))
-        throw Error("Invalid expression");
+  let i = 0;
 
-    let i = 0;
+  function primary() {
+    let t = tokens[i++];
 
-    function primary() {
-        const token = tokens[i++];
+    if(t === "+") return unary();
+    if(t === "-") return -unary();
 
-        if (token === "+") return unary();
-        if (token === "-") return -unary();
-
-        if (token === "(") {
-            const value = add();
-            if (tokens[i++] !== ")") throw Error("Missing bracket");
-            return value;
-        }
-
-        const number = Number(token);
-        if (!Number.isFinite(number)) throw Error("Invalid number");
-        return number;
+    if(t === "(") {
+      let v = add();
+      if(tokens[i++] !== ")") throw Error("Bracket");
+      return v;
     }
 
-    function power() {
-        const base = primary();
-        if (tokens[i] === "^") {
-            i++;
-            return Math.pow(base, unary());
-        }
-        return base;
-    }
+    if(t === "π") return Math.PI;
+    if(t === "e") return Math.E;
 
-    function unary() {
-        return power();
-    }
+    let n = Number(t);
+    if(!Number.isFinite(n)) throw Error("Number");
+    return n;
+  }
 
-    function multiply() {
-        let value = primaryPower();
-        while (tokens[i] === "*" || tokens[i] === "/") {
-            const op = tokens[i++];
-            const right = primaryPower();
-            value = op === "*" ? value * right : value / right;
-        }
-        return value;
+  function power() {
+    let n = primary();
+    if(tokens[i] === "^") {
+      i++;
+      n = Math.pow(n,unary());
     }
+    return n;
+  }
 
-    function primaryPower() {
-        return power();
+  function unary() { return power(); }
+
+  function multiply() {
+    let n = power();
+    while(["*","/","%"].includes(tokens[i])) {
+      let op = tokens[i++];
+      let r = power();
+      if(op === "*") n *= r;
+      if(op === "/") n /= r;
+      if(op === "%") n %= r;
     }
+    return n;
+  }
 
-    function add() {
-        let value = multiply();
-        while (tokens[i] === "+" || tokens[i] === "-") {
-            const op = tokens[i++];
-            const right = multiply();
-            value = op === "+" ? value + right : value - right;
-        }
-        return value;
+  function add() {
+    let n = multiply();
+    while(tokens[i] === "+" || tokens[i] === "-") {
+      let op = tokens[i++];
+      let r = multiply();
+      n = op === "+" ? n+r : n-r;
     }
+    return n;
+  }
 
-    const result = add();
-    if (i !== tokens.length) throw Error("Invalid expression");
-    if (!Number.isFinite(result)) throw Error("Math Error");
-    return result;
+  let answer = add();
+  if(i !== tokens.length || !Number.isFinite(answer))
+    throw Error("Math Error");
+  return answer;
 }
 
-function showResult(result, label) {
-    expression = cleanNumber(result);
-    previous.textContent = label;
-    update();
-    return expression;
+function currentValue() {
+  if(!expression) throw Error("Enter a number");
+  return evaluate(expression);
 }
 
 function calculate() {
-    if (!expression) return;
-
-    try {
-        const old = expression;
-        const answer = evaluate(old);
-        const result = showResult(answer, old + " =");
-        saveHistory(old + " = " + result);
-    } catch(error) {
-        current.textContent = error.message || "Math Error";
-        expression = "";
-    }
-}
-
-function scientific(type) {
-    if (!expression) return;
-
-    try {
-        const n = evaluate(expression);
-        const old = expression;
-        const r = n * Math.PI / 180;
-        let result;
-
-        switch(type) {
-            case "sin": result = Math.sin(r); break;
-            case "cos": result = Math.cos(r); break;
-            case "tan": result = Math.tan(r); break;
-            case "log": result = Math.log10(n); break;
-            case "ln": result = Math.log(n); break;
-            case "sqrt": result = Math.sqrt(n); break;
-            case "square": result = n*n; break;
-            case "inverse": result = 1/n; break;
-            case "factorial": result = factorial(n); break;
-            case "abs": result = Math.abs(n); break;
-            case "exp": result = Math.exp(n); break;
-            case "ten": result = Math.pow(10,n); break;
-            case "negate": result = -n; break;
-        }
-
-        const output = showResult(result, type + "(" + old + ")");
-        saveHistory(type + "(" + old + ") = " + output);
-    } catch(error) {
-        current.textContent = error.message || "Math Error";
-        expression = "";
-    }
-}
-
-function constant(type) {
-    expression += type === "pi" ? String(Math.PI) : String(Math.E);
+  try {
+    let old = expression;
+    let answer = currentValue();
+    expression = format(answer);
+    addHistory(old,expression);
     update();
+    statusText.textContent = angleMode + " | SUCCESS";
+  } catch(e) {
+    result.textContent = "Math Error";
+    statusText.textContent = "ERROR";
+  }
 }
 
-function percentage() {
-    if (!expression) return;
+function scientific(fn) {
+  try {
+    let x = currentValue();
+    let a = angleMode === "DEG" ? x*Math.PI/180 : x;
+    let v;
 
-    try {
-        const old = expression;
-        const result = evaluate(old) / 100;
-        const output = showResult(result, old + "%");
-        saveHistory(old + "% = " + output);
-    } catch(error) {
-        current.textContent = "Math Error";
-        expression = "";
+    switch(fn) {
+      case "sin": v=Math.sin(a); break;
+      case "cos": v=Math.cos(a); break;
+      case "tan": v=Math.tan(a); break;
+      case "log": v=Math.log10(x); break;
+      case "ln": v=Math.log(x); break;
+      case "sqrt": v=Math.sqrt(x); break;
+      case "square": v=x*x; break;
+      case "inverse": v=1/x; break;
+      case "abs": v=Math.abs(x); break;
+      case "exp": v=Math.exp(x); break;
+      case "factorial":
+        if(x<0 || !Number.isInteger(x) || x>170)
+          throw Error("Invalid factorial");
+        v=1;
+        for(let j=2;j<=x;j++) v*=j;
+        break;
     }
-}
 
-// Memory functions
-function memoryClear() {
-    memory = 0;
-}
-
-function memoryRecall() {
-    expression += String(memory);
+    if(!Number.isFinite(v)) throw Error("Math Error");
+    let old=fn+"("+expression+")";
+    expression=format(v);
+    addHistory(old,expression);
     update();
+  } catch(e) {
+    result.textContent="Math Error";
+  }
 }
 
-function memoryAdd() {
-    if (expression) {
-        try { memory += evaluate(expression); }
-        catch(error) { current.textContent = "Math Error"; }
+function negate() {
+  try {
+    expression=format(-currentValue());
+    update();
+  } catch { append("-"); }
+}
+
+function setAngle() {
+  angleMode=angleMode==="DEG"?"RAD":"DEG";
+  localStorage.setItem("faisalAngle",angleMode);
+  document.getElementById("angleButton").textContent=angleMode;
+  update();
+}
+
+function memory(action) {
+  try {
+    if(action==="MC") memoryValue=0;
+    if(action==="MR") {
+      expression += format(memoryValue);
+      update();
     }
+    if(action==="M+") memoryValue += currentValue();
+    if(action==="M-") memoryValue -= currentValue();
+    statusText.textContent="MEMORY: "+format(memoryValue);
+  } catch {
+    statusText.textContent="MEMORY ERROR";
+  }
 }
 
-function memorySubtract() {
-    if (expression) {
-        try { memory -= evaluate(expression); }
-        catch(error) { current.textContent = "Math Error"; }
-    }
+function addHistory(a,b) {
+  history.unshift({a,b});
+  history=history.slice(0,50);
+  localStorage.setItem("faisalHistory4",JSON.stringify(history));
+  renderHistory();
 }
 
-// Persistent history
-function getHistory() {
-    try {
-        return JSON.parse(localStorage.getItem("faisalHistory3")) || [];
-    } catch(error) {
-        return [];
-    }
-}
-
-function saveHistory(item) {
-    const history = getHistory();
-    history.unshift(item);
-
-    try {
-        localStorage.setItem(
-            "faisalHistory3",
-            JSON.stringify(history.slice(0,50))
-        );
-    } catch(error) {}
-
-    displayHistory();
-}
-
-function displayHistory() {
-    historyList.textContent = "";
-    const history = getHistory();
-
-    if (!history.length) {
-        historyList.textContent = "No calculations yet";
-        return;
-    }
-
-    history.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "history-item";
-        row.textContent = item;
-        historyList.appendChild(row);
-    });
+function renderHistory() {
+  const box=document.getElementById("history");
+  box.innerHTML="";
+  if(!history.length) {
+    box.textContent="No history yet.";
+    return;
+  }
+  history.forEach(item=>{
+    let btn=document.createElement("button");
+    btn.className="history-item";
+    let left=document.createElement("span");
+    let right=document.createElement("strong");
+    left.textContent=item.a;
+    right.textContent="= "+item.b;
+    btn.append(left,right);
+    btn.onclick=()=>{
+      expression=item.b;
+      update();
+    };
+    box.appendChild(btn);
+  });
 }
 
 function clearHistory() {
-    localStorage.removeItem("faisalHistory3");
-    displayHistory();
+  history=[];
+  localStorage.removeItem("faisalHistory4");
+  renderHistory();
 }
 
-// Theme
+async function copyResult() {
+  try {
+    await navigator.clipboard.writeText(result.textContent);
+    statusText.textContent="COPIED!";
+  } catch {
+    statusText.textContent="COPY NOT AVAILABLE";
+  }
+}
+
 function toggleTheme() {
-    document.body.classList.toggle("light");
-    const light = document.body.classList.contains("light");
-
-    try {
-        localStorage.setItem("faisalTheme3", light ? "light" : "dark");
-    } catch(error) {}
-
-    document.querySelector(".theme").textContent = light ? "☀️" : "🌙";
+  document.body.classList.toggle("light");
+  localStorage.setItem("faisalTheme4",
+    document.body.classList.contains("light")?"light":"dark");
 }
 
-function loadSettings() {
-    try {
-        if (localStorage.getItem("faisalTheme3") === "light") {
-            document.body.classList.add("light");
-            document.querySelector(".theme").textContent = "☀️";
-        }
-    } catch(error) {}
-}
+if(localStorage.getItem("faisalTheme4")==="light")
+  document.body.classList.add("light");
 
-// Keyboard
-document.addEventListener("keydown", function(event) {
-    if (/^[0-9.]$/.test(event.key)) addNumber(event.key);
-    else if (["+", "-", "*", "/", "^"].includes(event.key))
-        addOperator(event.key);
-    else if (event.key === "(" || event.key === ")")
-        addBracket(event.key);
-    else if (event.key === "Enter" || event.key === "=") {
-        event.preventDefault();
-        calculate();
-    }
-    else if (event.key === "Backspace") deleteLast();
-    else if (event.key === "Escape") clearAll();
+document.addEventListener("keydown",e=>{
+  if(/^[0-9.]$/.test(e.key)) append(e.key);
+  else if(["+","-","*","/","(",")","%","^"].includes(e.key))
+    append(e.key);
+  else if(e.key==="Enter" || e.key==="=") {
+    e.preventDefault(); calculate();
+  }
+  else if(e.key==="Backspace") backspace();
+  else if(e.key==="Escape") clearAll();
 });
 
-loadSettings();
-displayHistory();
+document.getElementById("angleButton").textContent=angleMode;
+renderHistory();
+update();
 </script>
-
 </body>
 </html>
