@@ -18,7 +18,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #090909;
+    background: #080808;
     font-family: Arial, sans-serif;
     color: white;
     padding: 20px;
@@ -26,58 +26,73 @@ body {
 
 .calculator {
     width: 100%;
-    max-width: 360px;
+    max-width: 390px;
     background: #151515;
-    padding: 25px;
-    border-radius: 22px;
-    border: 1px solid #333;
-    box-shadow: 0 0 30px #ff202022;
+    padding: 22px;
+    border-radius: 24px;
+    border: 1px solid #383838;
+    box-shadow: 0 0 35px #ff202025;
 }
 
 h2 {
     text-align: center;
     color: #ff3030;
-    margin-bottom: 20px;
     letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
 .display {
-    width: 100%;
-    min-height: 85px;
+    min-height: 100px;
     background: #080808;
     border: 1px solid #333;
-    border-radius: 12px;
-    color: white;
-    font-size: 32px;
+    border-radius: 14px;
+    padding: 18px 12px;
+    margin-bottom: 16px;
     text-align: right;
-    padding: 20px 12px;
-    margin-bottom: 20px;
-    overflow: hidden;
     overflow-wrap: anywhere;
+}
+
+#previous {
+    color: #888;
+    font-size: 15px;
+    min-height: 22px;
+}
+
+#current {
+    font-size: 32px;
+    margin-top: 8px;
 }
 
 .buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 9px;
 }
 
 button {
-    height: 65px;
+    min-width: 0;
+    height: 58px;
     border: none;
     border-radius: 12px;
     background: #292929;
     color: white;
-    font-size: 22px;
+    font-size: 19px;
     cursor: pointer;
+    transition: 0.15s;
 }
 
 button:active {
     transform: scale(0.94);
+    background: #555;
 }
 
 .operator {
-    background: #8f1717;
+    background: #801818;
+}
+
+.science {
+    background: #442020;
+    color: #ff7777;
 }
 
 .clear {
@@ -87,17 +102,53 @@ button:active {
 .equal {
     background: #ff3030;
     grid-column: span 2;
+    font-weight: bold;
 }
 
-.zero {
-    grid-column: span 2;
+.history {
+    margin-top: 20px;
+    border-top: 1px solid #333;
+    padding-top: 12px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #ff5555;
+}
+
+.history-header button {
+    height: auto;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: #333;
+}
+
+#historyList {
+    max-height: 100px;
+    overflow-y: auto;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
 footer {
     text-align: center;
-    color: #888;
-    margin-top: 20px;
+    color: #777;
+    margin-top: 18px;
     font-size: 12px;
+}
+
+@media (max-width: 380px) {
+    .calculator {
+        padding: 15px;
+    }
+    button {
+        height: 53px;
+        font-size: 17px;
+    }
 }
 </style>
 </head>
@@ -105,52 +156,76 @@ footer {
 <body>
 
 <div class="calculator">
+
     <h2>FAISAL CALCULATOR</h2>
 
-    <div class="display" id="display">0</div>
+    <div class="display">
+        <div id="previous"></div>
+        <div id="current">0</div>
+    </div>
 
     <div class="buttons">
-        <button class="operator" onclick="squareRoot()">√</button>
+
+        <button class="science" onclick="scientific('sin')">sin</button>
+        <button class="science" onclick="scientific('cos')">cos</button>
+        <button class="science" onclick="scientific('tan')">tan</button>
+        <button class="science" onclick="squareRoot()">√</button>
+
+        <button class="science" onclick="squareNumber()">x²</button>
+        <button class="science" onclick="percentage()">%</button>
         <button class="clear" onclick="clearDisplay()">AC</button>
         <button onclick="deleteLast()">DEL</button>
-        <button class="operator" onclick="addOperator('%')">%</button>
-        <button class="operator" onclick="addOperator('/')">÷</button>
 
         <button onclick="addNumber('7')">7</button>
         <button onclick="addNumber('8')">8</button>
         <button onclick="addNumber('9')">9</button>
-        <button class="operator" onclick="addOperator('*')">×</button>
+        <button class="operator" onclick="addOperator('/')">÷</button>
 
         <button onclick="addNumber('4')">4</button>
         <button onclick="addNumber('5')">5</button>
         <button onclick="addNumber('6')">6</button>
-        <button class="operator" onclick="addOperator('-')">−</button>
+        <button class="operator" onclick="addOperator('*')">×</button>
 
         <button onclick="addNumber('1')">1</button>
         <button onclick="addNumber('2')">2</button>
         <button onclick="addNumber('3')">3</button>
-        <button class="operator" onclick="addOperator('+')">+</button>
+        <button class="operator" onclick="addOperator('-')">−</button>
 
         <button class="zero" onclick="addNumber('0')">0</button>
         <button onclick="addNumber('.')">.</button>
+        <button class="operator" onclick="addOperator('+')">+</button>
+
         <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+
+    <div class="history">
+        <div class="history-header">
+            <span>Calculation History</span>
+            <button onclick="clearHistory()">Clear</button>
+        </div>
+        <div id="historyList">No calculations yet</div>
     </div>
 
     <footer>Built by Faisal | Beyond Limits</footer>
+
 </div>
 
 <script>
 let expression = "";
-const display = document.getElementById("display");
+
+const current = document.getElementById("current");
+const previous = document.getElementById("previous");
+const historyList = document.getElementById("historyList");
 
 function updateDisplay() {
-    display.textContent = expression || "0";
+    current.textContent = expression || "0";
 }
 
 function addNumber(value) {
     if (value === ".") {
-        const currentNumber = expression.split(/[+\-*/%]/).pop();
-        if (currentNumber.includes(".")) return;
+        const last = expression.split(/[+\-*/]/).pop();
+        if (last.includes(".")) return;
     }
 
     expression += value;
@@ -160,7 +235,7 @@ function addNumber(value) {
 function addOperator(operator) {
     if (!expression) return;
 
-    if (/[+\-*/%.]$/.test(expression)) {
+    if (/[+\-*/.]$/.test(expression)) {
         expression = expression.slice(0, -1);
     }
 
@@ -170,6 +245,7 @@ function addOperator(operator) {
 
 function clearDisplay() {
     expression = "";
+    previous.textContent = "";
     updateDisplay();
 }
 
@@ -178,29 +254,48 @@ function deleteLast() {
     updateDisplay();
 }
 
+function getNumber() {
+    return Number(expression);
+}
+
+function showResult(result) {
+    if (!Number.isFinite(result)) {
+        current.textContent = "Math Error";
+        expression = "";
+        return false;
+    }
+
+    expression = String(Number(result.toFixed(10)));
+    updateDisplay();
+    return true;
+}
+
 function calculate() {
     if (!expression || !/^[0-9+\-*/%.]+$/.test(expression)) {
-        display.textContent = "Invalid";
+        current.textContent = "Invalid";
         expression = "";
         return;
     }
 
     try {
-        const result = Function(
+        const answer = Function(
             '"use strict"; return (' + expression + ')'
         )();
 
-        if (!Number.isFinite(result)) {
-            display.textContent = "Cannot divide by zero";
+        if (!Number.isFinite(answer)) {
+            current.textContent = "Math Error";
             expression = "";
             return;
         }
 
-        expression = String(Number(result.toFixed(10)));
-        updateDisplay();
+        const oldExpression = expression;
+        if (showResult(answer)) {
+            previous.textContent = oldExpression + " =";
+            addHistory(oldExpression + " = " + expression);
+        }
 
     } catch (error) {
-        display.textContent = "Error";
+        current.textContent = "Error";
         expression = "";
     }
 }
@@ -208,17 +303,92 @@ function calculate() {
 function squareRoot() {
     if (!expression) return;
 
-    const number = Number(expression);
+    const number = getNumber();
 
     if (number < 0 || !Number.isFinite(number)) {
-        display.textContent = "Invalid input";
+        current.textContent = "Invalid";
         expression = "";
         return;
     }
 
-    expression = String(Math.sqrt(number));
-    updateDisplay();
+    const old = expression;
+    if (showResult(Math.sqrt(number))) {
+        previous.textContent = "√" + old;
+        addHistory("√" + old + " = " + expression);
+    }
 }
+
+function squareNumber() {
+    if (!expression) return;
+
+    const number = getNumber();
+    const old = expression;
+
+    if (showResult(number * number)) {
+        previous.textContent = old + "²";
+        addHistory(old + "² = " + expression);
+    }
+}
+
+function percentage() {
+    if (!expression) return;
+
+    const old = expression;
+    if (showResult(getNumber() / 100)) {
+        previous.textContent = old + "%";
+        addHistory(old + "% = " + expression);
+    }
+}
+
+function scientific(type) {
+    if (!expression) return;
+
+    const number = getNumber();
+    const old = expression;
+    const radians = number * Math.PI / 180;
+
+    let result;
+
+    if (type === "sin") result = Math.sin(radians);
+    if (type === "cos") result = Math.cos(radians);
+    if (type === "tan") result = Math.tan(radians);
+
+    if (showResult(result)) {
+        previous.textContent = type + "(" + old + "°)";
+        addHistory(type + "(" + old + "°) = " + expression);
+    }
+}
+
+function addHistory(item) {
+    if (historyList.textContent === "No calculations yet") {
+        historyList.textContent = "";
+    }
+
+    const line = document.createElement("div");
+    line.textContent = item;
+    historyList.prepend(line);
+}
+
+function clearHistory() {
+    historyList.textContent = "No calculations yet";
+}
+
+document.addEventListener("keydown", function(event) {
+    const key = event.key;
+
+    if (/^[0-9.]$/.test(key)) {
+        addNumber(key);
+    } else if (["+", "-", "*", "/"].includes(key)) {
+        addOperator(key);
+    } else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+    } else if (key === "Backspace") {
+        deleteLast();
+    } else if (key === "Escape") {
+        clearDisplay();
+    }
+});
 </script>
 
 </body>
