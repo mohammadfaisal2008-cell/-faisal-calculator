@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faisal Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090909;
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 20px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    background: #151515;
+    padding: 25px;
+    border-radius: 22px;
+    border: 1px solid #333;
+    box-shadow: 0 0 30px #ff202022;
+}
+
+h2 {
+    text-align: center;
+    color: #ff3030;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.display {
+    width: 100%;
+    min-height: 85px;
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: white;
+    font-size: 32px;
+    text-align: right;
+    padding: 20px 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 65px;
+    border: none;
+    border-radius: 12px;
+    background: #292929;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+.operator {
+    background: #8f1717;
+}
+
+.clear {
+    background: #d32626;
+}
+
+.equal {
+    background: #ff3030;
+    grid-column: span 2;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    margin-top: 20px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h2>FAISAL CALCULATOR</h2>
+
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="addOperator('%')">%</button>
+        <button class="operator" onclick="addOperator('/')">÷</button>
+
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="addOperator('*')">×</button>
+
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="addOperator('-')">−</button>
+
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="addOperator('+')">+</button>
+
+        <button class="zero" onclick="addNumber('0')">0</button>
+        <button onclick="addNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <footer>Built by Faisal | Beyond Limits</footer>
+
+</div>
+
+<script>
+let expression = "";
+const display = document.getElementById("display");
+
+function updateDisplay() {
+    display.textContent = expression || "0";
+}
+
+function addNumber(value) {
+    if (value === ".") {
+        const currentNumber = expression.split(/[+\-*/%]/).pop();
+        if (currentNumber.includes(".")) return;
+    }
+
+    expression += value;
+    updateDisplay();
+}
+
+function addOperator(operator) {
+    if (!expression) return;
+
+    if (/[+\-*/%.]$/.test(expression)) {
+        expression = expression.slice(0, -1);
+    }
+
+    expression += operator;
+    updateDisplay();
+}
+
+function clearDisplay() {
+    expression = "";
+    updateDisplay();
+}
+
+function deleteLast() {
+    expression = expression.slice(0, -1);
+    updateDisplay();
+}
+
+function calculate() {
+    if (!expression || !/^[0-9+\-*/%.]+$/.test(expression)) {
+        display.textContent = "Invalid";
+        expression = "";
+        return;
+    }
+
+    try {
+        const result = Function('"use strict"; return (' + expression + ')')();
+
+        if (!Number.isFinite(result)) {
+            display.textContent = "Cannot divide by zero";
+            expression = "";
+            return;
+        }
+
+        expression = String(Number(result.toFixed(10)));
+        updateDisplay();
+
+    } catch (error) {
+        display.textContent = "Error";
+        expression = "";
+    }
+}
+</script>
+
+</body>
+</html>
