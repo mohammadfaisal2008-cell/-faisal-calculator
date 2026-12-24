@@ -1,0 +1,27 @@
+# Faisal Calculator 6.0 – Pro Edition
+
+A feature-rich scientific calculator built using HTML, CSS and JavaScript.
+
+## Features
+- Basic and scientific calculations
+- DEG/RAD modes
+- Dark and light themes
+- Calculation history
+- 2D graph plotting
+- 3D surface graph
+- Equation solver
+- Unit converter
+- Currency converter
+- Date difference calculator
+- CSV history export
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+
+## Live Demo
+https://mohammadfaisal2008-cell.github.io/-faisal-calculator/
+
+## Developer
+Built by Faisal | Beyond Limits
