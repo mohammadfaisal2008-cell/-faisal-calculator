@@ -4,435 +4,642 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Faisal Calculator 4.0</title>
-
+<title>Faisal Calculator 5.0</title>
 <style>
 :root {
-  --bg:#080808;
-  --panel:#151515;
-  --key:#252525;
-  --text:#ffffff;
-  --red:#ff3030;
-  --muted:#999;
+  --bg:#080808;--panel:#151515;--key:#252525;
+  --text:#fff;--muted:#aaa;--red:#ff3030;
+  --border:#333;
 }
 body.light {
-  --bg:#eeeeee;
-  --panel:#ffffff;
-  --key:#e5e5e5;
-  --text:#111;
-  --muted:#666;
+  --bg:#eee;--panel:#fff;--key:#e3e3e3;
+  --text:#111;--muted:#555;--border:#ccc;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  padding:20px 12px;
-  transition:.3s;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh;
+  padding:18px 12px;transition:.25s
 }
-.container {max-width:480px;margin:auto}
-header {text-align:center;margin-bottom:18px}
-header h1 {color:var(--red);font-size:27px}
-header p {color:var(--muted);font-size:12px;margin-top:5px}
-.top {
+.container{max-width:600px;margin:auto}
+header{text-align:center;margin-bottom:18px}
+header h1{color:var(--red);font-size:27px}
+header p{color:var(--muted);font-size:12px;margin-top:5px}
+button,input,select{font:inherit}
+button{
+  border:0;background:var(--key);color:var(--text);
+  border-radius:9px;padding:11px;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.top{
   display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:12px;
+  gap:8px;margin-bottom:12px
 }
-button {
-  border:0;cursor:pointer;color:var(--text);
-  background:var(--key);border-radius:10px;
-  padding:12px;font-size:15px;
-}
-button:active {transform:scale(.96)}
-.display {
-  background:var(--panel);border:1px solid #333;
-  border-radius:16px;padding:18px;margin-bottom:12px;
-  min-height:115px;overflow:hidden;
-}
-#expression {
-  color:var(--muted);font-size:17px;
-  min-height:27px;text-align:right;overflow-wrap:anywhere;
-}
-#result {
-  color:var(--text);font-size:34px;
-  text-align:right;margin-top:10px;overflow-wrap:anywhere;
-}
-.status {color:var(--red);font-size:11px;margin-top:8px}
-.grid {
+.tabs{
   display:grid;grid-template-columns:repeat(5,1fr);
-  gap:8px;
+  gap:5px;margin-bottom:13px
 }
-.grid button {min-height:51px;font-weight:600}
-.red {background:var(--red);color:white}
-.operator {color:var(--red)}
-.wide {grid-column:span 2}
-.section {
-  background:var(--panel);padding:12px;
-  border-radius:14px;margin-top:13px;
+.tabs button{font-size:12px;padding:12px 3px}
+.tabs button.active{background:var(--red);color:white}
+.panel{
+  display:none;background:var(--panel);
+  padding:14px;border-radius:14px;border:1px solid var(--border)
 }
-.section h3 {font-size:13px;color:var(--red);margin-bottom:9px}
-.history-list {
-  max-height:150px;overflow:auto;
-  display:flex;flex-direction:column;gap:7px;
+.panel.active{display:block}
+.display{
+  background:var(--bg);border:1px solid var(--border);
+  padding:17px;border-radius:13px;margin-bottom:12px;
+  min-height:110px;overflow:hidden
 }
-.history-item {
+#expression{
+  color:var(--muted);text-align:right;
+  min-height:24px;overflow-wrap:anywhere
+}
+#result{
+  font-size:32px;text-align:right;
+  margin-top:9px;overflow-wrap:anywhere
+}
+.status{font-size:11px;color:var(--red);margin-top:8px}
+.grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:7px
+}
+.grid button{min-height:47px;font-weight:bold;padding:7px 2px}
+.red{background:var(--red);color:white}
+.operator{color:var(--red)}
+.wide{grid-column:span 2}
+.section{margin-top:14px}
+.section h3{font-size:13px;color:var(--red);margin-bottom:9px}
+.history-list{display:flex;flex-direction:column;gap:7px;max-height:170px;overflow:auto}
+.history-item{
   display:flex;justify-content:space-between;
-  gap:8px;text-align:left;font-size:12px;
+  gap:8px;text-align:left;font-size:12px
 }
-.history-item span {overflow-wrap:anywhere}
-footer {
-  text-align:center;color:var(--muted);
-  font-size:12px;margin:20px 0 5px;
+.history-item span{overflow-wrap:anywhere}
+input,select{
+  width:100%;background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;
+  padding:12px;margin:7px 0
 }
-@media(max-width:360px) {
-  .grid {gap:5px}
-  .grid button {padding:9px 3px;font-size:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-top:9px}
+.action{background:var(--red);color:white;width:100%;margin-top:8px}
+.output{
+  background:var(--bg);border:1px solid var(--border);
+  padding:13px;border-radius:9px;margin-top:12px;
+  overflow-wrap:anywhere;min-height:42px
+}
+canvas{
+  display:block;width:100%;height:300px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;margin-top:12px
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.small{font-size:11px;color:var(--muted);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 5px}
+@media(max-width:380px){
+  .grid{gap:5px}
+  .grid button{font-size:12px}
+  .tabs button{font-size:10px}
 }
 </style>
 </head>
 
 <body>
 <div class="container">
+
 <header>
-  <h1>FAISAL CALCULATOR</h1>
-  <p>4.0 PROFESSIONAL EDITION</p>
+<h1>FAISAL CALCULATOR</h1>
+<p>VERSION 5.0 | ADVANCED EDITION</p>
 </header>
 
 <div class="top">
-  <button onclick="toggleTheme()">☀ / 🌙 Theme</button>
-  <button onclick="clearHistory()">Clear History</button>
+<button onclick="toggleTheme()">☀ / 🌙 Theme</button>
+<button onclick="clearHistory()">Clear History</button>
 </div>
 
+<div class="tabs">
+<button class="active" onclick="showTab('calc',this)">Calculator</button>
+<button onclick="showTab('graph',this)">Graph</button>
+<button onclick="showTab('solver',this)">Solver</button>
+<button onclick="showTab('units',this)">Units</button>
+<button onclick="showTab('date',this)">Date</button>
+</div>
+
+<!-- CALCULATOR -->
+<div class="panel active" id="calc">
 <div class="display">
-  <div id="expression">0</div>
-  <div id="result">0</div>
-  <div class="status" id="status">DEG | READY</div>
+<div id="expression">0</div>
+<div id="result">0</div>
+<div class="status" id="status">DEG | READY</div>
 </div>
 
 <div class="grid">
-  <button onclick="clearAll()" class="red">AC</button>
-  <button onclick="backspace()">DEL</button>
-  <button onclick="append('%')" class="operator">%</button>
-  <button onclick="append('/')" class="operator">÷</button>
-  <button onclick="append('(')">(</button>
+<button class="red" onclick="clearAll()">AC</button>
+<button onclick="backspace()">DEL</button>
+<button class="operator" onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
+<button onclick="append('(')">(</button>
 
-  <button onclick="append('7')">7</button>
-  <button onclick="append('8')">8</button>
-  <button onclick="append('9')">9</button>
-  <button onclick="append('*')" class="operator">×</button>
-  <button onclick="append(')')">)</button>
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+<button onclick="append(')')">)</button>
 
-  <button onclick="append('4')">4</button>
-  <button onclick="append('5')">5</button>
-  <button onclick="append('6')">6</button>
-  <button onclick="append('-')" class="operator">−</button>
-  <button onclick="append('^')" class="operator">xʸ</button>
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+<button class="operator" onclick="append('^')">xʸ</button>
 
-  <button onclick="append('1')">1</button>
-  <button onclick="append('2')">2</button>
-  <button onclick="append('3')">3</button>
-  <button onclick="append('+')" class="operator">+</button>
-  <button onclick="append('.')">.</button>
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+<button onclick="append('.')">.</button>
 
-  <button onclick="append('0')" class="wide">0</button>
-  <button onclick="append('00')">00</button>
-  <button onclick="calculate()" class="red">=</button>
-  <button onclick="append('π')">π</button>
+<button class="wide" onclick="append('0')">0</button>
+<button onclick="append('00')">00</button>
+<button class="red" onclick="calculate()">=</button>
+<button onclick="append('pi')">π</button>
+<button onclick="append('e')">e</button>
 
-  <button onclick="scientific('sin')">sin</button>
-  <button onclick="scientific('cos')">cos</button>
-  <button onclick="scientific('tan')">tan</button>
-  <button onclick="scientific('log')">log</button>
-  <button onclick="scientific('ln')">ln</button>
+<button onclick="scientific('sin')">sin</button>
+<button onclick="scientific('cos')">cos</button>
+<button onclick="scientific('tan')">tan</button>
+<button onclick="scientific('log')">log</button>
+<button onclick="scientific('ln')">ln</button>
 
-  <button onclick="scientific('sqrt')">√</button>
-  <button onclick="scientific('square')">x²</button>
-  <button onclick="scientific('inverse')">1/x</button>
-  <button onclick="scientific('factorial')">n!</button>
-  <button onclick="append('e')">e</button>
+<button onclick="scientific('sqrt')">√</button>
+<button onclick="scientific('square')">x²</button>
+<button onclick="scientific('inverse')">1/x</button>
+<button onclick="scientific('factorial')">n!</button>
+<button onclick="scientific('abs')">|x|</button>
 
-  <button onclick="setAngle()" id="angleButton">DEG</button>
-  <button onclick="memory('MC')">MC</button>
-  <button onclick="memory('MR')">MR</button>
-  <button onclick="memory('M+')">M+</button>
-  <button onclick="memory('M-')">M-</button>
+<button onclick="scientific('exp')">eˣ</button>
+<button onclick="scientific('ten')">10ˣ</button>
+<button onclick="negate()">±</button>
+<button onclick="setAngle()" id="angleButton">DEG</button>
+<button onclick="memory('MC')">MC</button>
 
-  <button onclick="copyResult()" class="wide">Copy Result</button>
-  <button onclick="negate()">±</button>
-  <button onclick="scientific('abs')">|x|</button>
-  <button onclick="scientific('exp')">eˣ</button>
+<button onclick="memory('MR')">MR</button>
+<button onclick="memory('M+')">M+</button>
+<button onclick="memory('M-')">M-</button>
+<button class="wide" onclick="copyResult()">Copy Result</button>
 </div>
 
 <div class="section">
-  <h3>CALCULATION HISTORY</h3>
-  <div id="history" class="history-list">No history yet.</div>
+<h3>CALCULATION HISTORY</h3>
+<div id="history" class="history-list">No history yet.</div>
+</div>
+</div>
+
+<!-- GRAPH -->
+<div class="panel" id="graph">
+<h3>FUNCTION GRAPH PLOTTER</h3>
+<label>Enter a function of x</label>
+<input id="graphInput" value="x^2" placeholder="Example: x^2 or sin(x)">
+<div class="row">
+<div>
+<label>X minimum</label>
+<input id="xmin" type="number" value="-10">
+</div>
+<div>
+<label>X maximum</label>
+<input id="xmax" type="number" value="10">
+</div>
+</div>
+<button class="action" onclick="drawGraph()">Plot Graph</button>
+<canvas id="graphCanvas" width="600" height="300"></canvas>
+<p class="small">Supported: x, +, -, *, /, powers, pi, e, parentheses and sin(x), cos(x), tan(x), sqrt(x), log(x), ln(x), abs(x).</p>
+</div>
+
+<!-- EQUATION SOLVER -->
+<div class="panel" id="solver">
+<h3>EQUATION SOLVER</h3>
+<p class="small">Find a numerical solution for f(x) = 0.</p>
+<label>Enter expression</label>
+<input id="equationInput" value="x^2-9" placeholder="Example: x^2-9">
+<label>Search interval minimum</label>
+<input id="solveMin" type="number" value="-10">
+<label>Search interval maximum</label>
+<input id="solveMax" type="number" value="10">
+<button class="action" onclick="solveEquation()">Find Roots</button>
+<div class="output" id="solverOutput">Solutions will appear here.</div>
+</div>
+
+<!-- UNIT CONVERTER -->
+<div class="panel" id="units">
+<h3>UNIT CONVERTER</h3>
+<label>Category</label>
+<select id="unitCategory" onchange="updateUnits()">
+<option value="length">Length</option>
+<option value="mass">Mass</option>
+<option value="temperature">Temperature</option>
+<option value="speed">Speed</option>
+<option value="time">Time</option>
+</select>
+<label>Value</label>
+<input type="number" id="unitValue" value="1">
+<div class="row">
+<div>
+<label>From</label>
+<select id="unitFrom"></select>
+</div>
+<div>
+<label>To</label>
+<select id="unitTo"></select>
+</div>
+</div>
+<button class="action" onclick="convertUnit()">Convert</button>
+<div class="output" id="unitOutput">Your conversion will appear here.</div>
+</div>
+
+<!-- DATE CALCULATOR -->
+<div class="panel" id="date">
+<h3>DATE DIFFERENCE CALCULATOR</h3>
+<label>Start date</label>
+<input type="date" id="dateStart">
+<label>End date</label>
+<input type="date" id="dateEnd">
+<button class="action" onclick="calculateDate()">Calculate Difference</button>
+<div class="output" id="dateOutput">Select two dates.</div>
 </div>
 
 <footer>Built by Faisal | Beyond Limits</footer>
 </div>
 
 <script>
-let expression = "";
-let memoryValue = 0;
-let angleMode = localStorage.getItem("faisalAngle") || "DEG";
-let history = JSON.parse(localStorage.getItem("faisalHistory4") || "[]");
+let expression="";
+let memoryValue=0;
+let angleMode=localStorage.getItem("faisalAngle5")||"DEG";
+let history=JSON.parse(localStorage.getItem("faisalHistory5")||"[]");
 
-const expr = document.getElementById("expression");
-const result = document.getElementById("result");
-const statusText = document.getElementById("status");
+const $=id=>document.getElementById(id);
 
-function update() {
-  expr.textContent = expression || "0";
-  statusText.textContent = angleMode + " | " +
-    (expression ? "CALCULATING" : "READY");
-  try {
-    if(expression) {
-      let value = evaluate(expression);
-      result.textContent = format(value);
-    } else result.textContent = "0";
-  } catch {
-    result.textContent = " ";
-  }
+function format(n){
+ if(!Number.isFinite(n))throw Error("Math Error");
+ return Number(n.toPrecision(12)).toString();
 }
 
-function append(value) {
-  expression += value;
+/* MATHEMATICAL PARSER */
+function evaluate(input, xValue=null){
+ let s=input.replace(/\s/g,"");
+ let tokens=s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^%]/g);
+ if(!tokens||tokens.join("")!==s)throw Error("Invalid expression");
+ let i=0;
+
+ function primary(){
+  let t=tokens[i++];
+  if(t===undefined)throw Error("Unexpected end");
+
+  if(t==="+")return unary();
+  if(t==="-")return -unary();
+
+  if(t==="("){
+   let v=add();
+   if(tokens[i++]!==")")throw Error("Missing bracket");
+   return v;
+  }
+
+  if(t==="pi")return Math.PI;
+  if(t==="e")return Math.E;
+  if(t==="x"){
+   if(xValue===null)throw Error("Use x only in graph or solver");
+   return xValue;
+  }
+
+  if(["sin","cos","tan","sqrt","log","ln","abs"].includes(t)){
+   if(tokens[i++]!=="(")throw Error("Function needs brackets");
+   let v=add();
+   if(tokens[i++]!==")")throw Error("Missing bracket");
+   let a=angleMode==="DEG"?v*Math.PI/180:v;
+   switch(t){
+    case "sin":return Math.sin(a);
+    case "cos":return Math.cos(a);
+    case "tan":return Math.tan(a);
+    case "sqrt":return Math.sqrt(v);
+    case "log":return Math.log10(v);
+    case "ln":return Math.log(v);
+    case "abs":return Math.abs(v);
+   }
+  }
+
+  let n=Number(t);
+  if(!Number.isFinite(n))throw Error("Invalid number");
+  return n;
+ }
+
+ function power(){
+  let v=primary();
+  if(tokens[i]==="^"){
+   i++;
+   v=Math.pow(v,unary());
+  }
+  return v;
+ }
+ function unary(){return power()}
+
+ function multiply(){
+  let v=power();
+  while(["*","/","%"].includes(tokens[i])){
+   let op=tokens[i++];
+   let r=power();
+   if(op==="*")v*=r;
+   if(op==="/")v/=r;
+   if(op==="%")v%=r;
+  }
+  return v;
+ }
+ function add(){
+  let v=multiply();
+  while(tokens[i]==="+"||tokens[i]==="-"){
+   let op=tokens[i++];
+   let r=multiply();
+   v=op==="+"?v+r:v-r;
+  }
+  return v;
+ }
+
+ let answer=add();
+ if(i!==tokens.length||!Number.isFinite(answer))
+  throw Error("Math Error");
+ return answer;
+}
+
+/* CALCULATOR */
+function update(){
+ $("expression").textContent=expression||"0";
+ $("status").textContent=angleMode+" | "+(expression?"CALCULATING":"READY");
+ try{$("result").textContent=expression?format(evaluate(expression)):"0"}
+ catch{$("result").textContent="";}
+}
+function append(v){expression+=v;update()}
+function clearAll(){expression="";update()}
+function backspace(){expression=expression.slice(0,-1);update()}
+function currentValue(){
+ if(!expression)throw Error("Enter a number");
+ return evaluate(expression);
+}
+function calculate(){
+ try{
+  let old=expression;
+  let ans=format(currentValue());
+  expression=ans;
+  addHistory(old,ans);
   update();
+  $("status").textContent="SUCCESS";
+ }catch{
+  $("result").textContent="Math Error";
+  $("status").textContent="ERROR";
+ }
 }
-
-function clearAll() {
-  expression = "";
+function scientific(fn){
+ try{
+  let x=currentValue(),a=angleMode==="DEG"?x*Math.PI/180:x,v;
+  switch(fn){
+   case "sin":v=Math.sin(a);break;
+   case "cos":v=Math.cos(a);break;
+   case "tan":v=Math.tan(a);break;
+   case "sqrt":v=Math.sqrt(x);break;
+   case "square":v=x*x;break;
+   case "inverse":v=1/x;break;
+   case "log":v=Math.log10(x);break;
+   case "ln":v=Math.log(x);break;
+   case "abs":v=Math.abs(x);break;
+   case "exp":v=Math.exp(x);break;
+   case "ten":v=Math.pow(10,x);break;
+   case "factorial":
+    if(x<0||!Number.isInteger(x)||x>170)throw Error();
+    v=1;
+    for(let j=2;j<=x;j++)v*=j;
+    break;
+  }
+  let old=fn+"("+expression+")";
+  expression=format(v);
+  addHistory(old,expression);
   update();
+ }catch{$("result").textContent="Math Error"}
+}
+function negate(){
+ try{expression=format(-currentValue());update()}
+ catch{append("-")}
+}
+function setAngle(){
+ angleMode=angleMode==="DEG"?"RAD":"DEG";
+ localStorage.setItem("faisalAngle5",angleMode);
+ $("angleButton").textContent=angleMode;
+ update();
+}
+function memory(action){
+ try{
+  if(action==="MC")memoryValue=0;
+  if(action==="MR"){expression+=format(memoryValue);update()}
+  if(action==="M+")memoryValue+=currentValue();
+  if(action==="M-")memoryValue-=currentValue();
+  $("status").textContent="MEMORY: "+format(memoryValue);
+ }catch{$("status").textContent="MEMORY ERROR"}
+}
+function addHistory(a,b){
+ history.unshift({a,b});
+ history=history.slice(0,50);
+ localStorage.setItem("faisalHistory5",JSON.stringify(history));
+ renderHistory();
+}
+function renderHistory(){
+ let box=$("history");
+ box.innerHTML="";
+ if(!history.length){box.textContent="No history yet.";return}
+ history.forEach(item=>{
+  let b=document.createElement("button");
+  b.className="history-item";
+  let left=document.createElement("span");
+  let right=document.createElement("strong");
+  left.textContent=item.a;
+  right.textContent="= "+item.b;
+  b.append(left,right);
+  b.onclick=()=>{expression=item.b;update()};
+  box.append(b);
+ });
+}
+function clearHistory(){
+ history=[];
+ localStorage.removeItem("faisalHistory5");
+ renderHistory();
+}
+async function copyResult(){
+ try{
+  await navigator.clipboard.writeText($("result").textContent);
+  $("status").textContent="COPIED!";
+ }catch{$("status").textContent="COPY NOT AVAILABLE"}
+}
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("faisalTheme5",
+  document.body.classList.contains("light")?"light":"dark");
 }
 
-function backspace() {
-  expression = expression.slice(0,-1);
-  update();
+/* TABS */
+function showTab(id,button){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ $(id).classList.add("active");
+ button.classList.add("active");
+ if(id==="graph")drawGraph();
 }
 
-function format(n) {
-  if(!Number.isFinite(n)) throw Error("Math Error");
-  return Number(n.toPrecision(12)).toString();
+/* GRAPH PLOTTER */
+function drawGraph(){
+ let canvas=$("graphCanvas"),ctx=canvas.getContext("2d");
+ let w=canvas.width,h=canvas.height;
+ let min=Number($("xmin").value),max=Number($("xmax").value);
+ ctx.clearRect(0,0,w,h);
+ if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max){
+  ctx.fillStyle="red";ctx.fillText("Invalid X range",20,30);return;
+ }
+ let scaleX=w/(max-min),scaleY=25;
+ let centerX=-min*scaleX,centerY=h/2;
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--border");
+ ctx.lineWidth=1;
+ for(let x=0;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=0;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ ctx.strokeStyle="#ff3030";ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(0,centerY);ctx.lineTo(w,centerY);ctx.stroke();
+ if(centerX>=0&&centerX<=w){
+  ctx.beginPath();ctx.moveTo(centerX,0);ctx.lineTo(centerX,h);ctx.stroke();
+ }
+ ctx.strokeStyle="#ff3030";ctx.lineWidth=2;ctx.beginPath();
+ let started=false;
+ for(let px=0;px<w;px++){
+  let x=min+px/scaleX;
+  try{
+   let y=evaluate($("graphInput").value,x);
+   let py=centerY-y*scaleY;
+   if(!Number.isFinite(py)||py< -10000||py>h+10000){started=false;continue}
+   if(!started){ctx.moveTo(px,py);started=true}
+   else ctx.lineTo(px,py);
+  }catch{started=false}
+ }
+ ctx.stroke();
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--text");
+ ctx.font="12px Arial";
+ ctx.fillText("x",w-15,centerY-8);
+ ctx.fillText("y",centerX+7,12);
 }
 
-function evaluate(input) {
-  let tokens = input.match(/(?:\d+\.?\d*|\.\d+)|[()+\-*/^%πe]/g);
-  if(!tokens || tokens.join("") !== input.replace(/\s/g,""))
-    throw Error("Invalid");
-
-  let i = 0;
-
-  function primary() {
-    let t = tokens[i++];
-
-    if(t === "+") return unary();
-    if(t === "-") return -unary();
-
-    if(t === "(") {
-      let v = add();
-      if(tokens[i++] !== ")") throw Error("Bracket");
-      return v;
+/* EQUATION SOLVER: NUMERICAL ROOT SEARCH */
+function solveEquation(){
+ try{
+  let f=$("equationInput").value;
+  let min=Number($("solveMin").value),max=Number($("solveMax").value);
+  if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max)
+   throw Error("Invalid search interval");
+  let roots=[],steps=3000,step=(max-min)/steps;
+  let lastX=min,lastY=evaluate(f,lastX);
+  for(let j=1;j<=steps;j++){
+   let x=min+j*step,y;
+   try{y=evaluate(f,x)}catch{lastX=x;lastY=NaN;continue}
+   if(Number.isFinite(lastY)&&lastY*y<=0){
+    let lo=lastX,hi=x,fl=lastY;
+    for(let k=0;k<60;k++){
+     let mid=(lo+hi)/2,fm=evaluate(f,mid);
+     if(Math.abs(fm)<1e-10){lo=hi=mid;break}
+     if(fl*fm<=0)hi=mid;
+     else{lo=mid;fl=fm}
     }
-
-    if(t === "π") return Math.PI;
-    if(t === "e") return Math.E;
-
-    let n = Number(t);
-    if(!Number.isFinite(n)) throw Error("Number");
-    return n;
+    let root=(lo+hi)/2;
+    if(!roots.some(r=>Math.abs(r-root)<1e-5))roots.push(root);
+   }
+   if(Math.abs(y)<1e-10&&!roots.some(r=>Math.abs(r-x)<1e-5))roots.push(x);
+   lastX=x;lastY=y;
   }
-
-  function power() {
-    let n = primary();
-    if(tokens[i] === "^") {
-      i++;
-      n = Math.pow(n,unary());
-    }
-    return n;
-  }
-
-  function unary() { return power(); }
-
-  function multiply() {
-    let n = power();
-    while(["*","/","%"].includes(tokens[i])) {
-      let op = tokens[i++];
-      let r = power();
-      if(op === "*") n *= r;
-      if(op === "/") n /= r;
-      if(op === "%") n %= r;
-    }
-    return n;
-  }
-
-  function add() {
-    let n = multiply();
-    while(tokens[i] === "+" || tokens[i] === "-") {
-      let op = tokens[i++];
-      let r = multiply();
-      n = op === "+" ? n+r : n-r;
-    }
-    return n;
-  }
-
-  let answer = add();
-  if(i !== tokens.length || !Number.isFinite(answer))
-    throw Error("Math Error");
-  return answer;
+  $("solverOutput").textContent=roots.length?
+   "Approximate roots: "+roots.map(r=>"x = "+format(r)).join(" | "):
+   "No roots found in this interval. Try a wider interval.";
+ }catch(e){$("solverOutput").textContent="Error: "+e.message}
 }
 
-function currentValue() {
-  if(!expression) throw Error("Enter a number");
-  return evaluate(expression);
-}
-
-function calculate() {
-  try {
-    let old = expression;
-    let answer = currentValue();
-    expression = format(answer);
-    addHistory(old,expression);
-    update();
-    statusText.textContent = angleMode + " | SUCCESS";
-  } catch(e) {
-    result.textContent = "Math Error";
-    statusText.textContent = "ERROR";
-  }
-}
-
-function scientific(fn) {
-  try {
-    let x = currentValue();
-    let a = angleMode === "DEG" ? x*Math.PI/180 : x;
-    let v;
-
-    switch(fn) {
-      case "sin": v=Math.sin(a); break;
-      case "cos": v=Math.cos(a); break;
-      case "tan": v=Math.tan(a); break;
-      case "log": v=Math.log10(x); break;
-      case "ln": v=Math.log(x); break;
-      case "sqrt": v=Math.sqrt(x); break;
-      case "square": v=x*x; break;
-      case "inverse": v=1/x; break;
-      case "abs": v=Math.abs(x); break;
-      case "exp": v=Math.exp(x); break;
-      case "factorial":
-        if(x<0 || !Number.isInteger(x) || x>170)
-          throw Error("Invalid factorial");
-        v=1;
-        for(let j=2;j<=x;j++) v*=j;
-        break;
-    }
-
-    if(!Number.isFinite(v)) throw Error("Math Error");
-    let old=fn+"("+expression+")";
-    expression=format(v);
-    addHistory(old,expression);
-    update();
-  } catch(e) {
-    result.textContent="Math Error";
-  }
-}
-
-function negate() {
-  try {
-    expression=format(-currentValue());
-    update();
-  } catch { append("-"); }
-}
-
-function setAngle() {
-  angleMode=angleMode==="DEG"?"RAD":"DEG";
-  localStorage.setItem("faisalAngle",angleMode);
-  document.getElementById("angleButton").textContent=angleMode;
-  update();
-}
-
-function memory(action) {
-  try {
-    if(action==="MC") memoryValue=0;
-    if(action==="MR") {
-      expression += format(memoryValue);
-      update();
-    }
-    if(action==="M+") memoryValue += currentValue();
-    if(action==="M-") memoryValue -= currentValue();
-    statusText.textContent="MEMORY: "+format(memoryValue);
-  } catch {
-    statusText.textContent="MEMORY ERROR";
-  }
-}
-
-function addHistory(a,b) {
-  history.unshift({a,b});
-  history=history.slice(0,50);
-  localStorage.setItem("faisalHistory4",JSON.stringify(history));
-  renderHistory();
-}
-
-function renderHistory() {
-  const box=document.getElementById("history");
-  box.innerHTML="";
-  if(!history.length) {
-    box.textContent="No history yet.";
-    return;
-  }
-  history.forEach(item=>{
-    let btn=document.createElement("button");
-    btn.className="history-item";
-    let left=document.createElement("span");
-    let right=document.createElement("strong");
-    left.textContent=item.a;
-    right.textContent="= "+item.b;
-    btn.append(left,right);
-    btn.onclick=()=>{
-      expression=item.b;
-      update();
-    };
-    box.appendChild(btn);
+/* UNIT CONVERTER */
+const unitData={
+ length:{
+  units:["Meter","Kilometer","Centimeter","Millimeter","Mile","Foot","Inch"],
+  factors:[1,1000,.01,.001,1609.344,.3048,.0254]
+ },
+ mass:{
+  units:["Kilogram","Gram","Milligram","Pound","Ounce"],
+  factors:[1,.001,.000001,.45359237,.028349523125]
+ },
+ speed:{
+  units:["m/s","km/h","mph"],
+  factors:[1,1/3.6,.44704]
+ },
+ time:{
+  units:["Second","Minute","Hour","Day"],
+  factors:[1,60,3600,86400]
+ },
+ temperature:{
+  units:["Celsius","Fahrenheit","Kelvin"]
+ }
+};
+function updateUnits(){
+ let category=$("unitCategory").value;
+ let units=unitData[category].units;
+ ["unitFrom","unitTo"].forEach(id=>{
+  $(id).innerHTML="";
+  units.forEach(u=>{
+   let option=document.createElement("option");
+   option.value=u;option.textContent=u;$(id).append(option);
   });
+ });
+ if(category!=="temperature")$("unitTo").selectedIndex=1;
 }
-
-function clearHistory() {
-  history=[];
-  localStorage.removeItem("faisalHistory4");
-  renderHistory();
-}
-
-async function copyResult() {
-  try {
-    await navigator.clipboard.writeText(result.textContent);
-    statusText.textContent="COPIED!";
-  } catch {
-    statusText.textContent="COPY NOT AVAILABLE";
+function convertUnit(){
+ try{
+  let value=Number($("unitValue").value);
+  if(!Number.isFinite(value))throw Error("Enter a valid value");
+  let category=$("unitCategory").value;
+  let from=$("unitFrom").value,to=$("unitTo").value;
+  let answer;
+  if(category==="temperature"){
+   let c=from==="Celsius"?value:from==="Fahrenheit"?(value-32)*5/9:value-273.15;
+   answer=to==="Celsius"?c:to==="Fahrenheit"?c*9/5+32:c+273.15;
+  }else{
+   let data=unitData[category];
+   let a=data.units.indexOf(from),b=data.units.indexOf(to);
+   answer=value*data.factors[a]/data.factors[b];
   }
+  $("unitOutput").textContent=value+" "+from+" = "+format(answer)+" "+to;
+ }catch(e){$("unitOutput").textContent="Error: "+e.message}
 }
 
-function toggleTheme() {
-  document.body.classList.toggle("light");
-  localStorage.setItem("faisalTheme4",
-    document.body.classList.contains("light")?"light":"dark");
+/* DATE CALCULATOR */
+function calculateDate(){
+ let a=$("dateStart").value,b=$("dateEnd").value;
+ if(!a||!b){$("dateOutput").textContent="Please select both dates.";return}
+ let start=new Date(a+"T00:00:00Z"),end=new Date(b+"T00:00:00Z");
+ let days=Math.abs(Math.round((end-start)/86400000));
+ $("dateOutput").textContent=days+" days difference ("+
+  Math.floor(days/7)+" weeks and "+days%7+" days).";
 }
 
-if(localStorage.getItem("faisalTheme4")==="light")
-  document.body.classList.add("light");
-
+/* KEYBOARD */
 document.addEventListener("keydown",e=>{
-  if(/^[0-9.]$/.test(e.key)) append(e.key);
-  else if(["+","-","*","/","(",")","%","^"].includes(e.key))
-    append(e.key);
-  else if(e.key==="Enter" || e.key==="=") {
-    e.preventDefault(); calculate();
-  }
-  else if(e.key==="Backspace") backspace();
-  else if(e.key==="Escape") clearAll();
+ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+ if(/^[0-9.]$/.test(e.key))append(e.key);
+ else if(["+","-","*","/","(",")","%","^"].includes(e.key))append(e.key);
+ else if(e.key==="Enter"||e.key==="="){e.preventDefault();calculate()}
+ else if(e.key==="Backspace")backspace();
+ else if(e.key==="Escape")clearAll();
 });
 
-document.getElementById("angleButton").textContent=angleMode;
+/* INITIAL SETUP */
+if(localStorage.getItem("faisalTheme5")==="light")
+ document.body.classList.add("light");
+$("angleButton").textContent=angleMode;
 renderHistory();
 update();
+updateUnits();
 </script>
 </body>
 </html>
