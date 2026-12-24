@@ -105,7 +105,6 @@ footer {
 <body>
 
 <div class="calculator">
-
     <h2>FAISAL CALCULATOR</h2>
 
     <div class="display" id="display">0</div>
@@ -138,8 +137,88 @@ footer {
     </div>
 
     <footer>Built by Faisal | Beyond Limits</footer>
-
 </div>
+
+<script>
+let expression = "";
+const display = document.getElementById("display");
+
+function updateDisplay() {
+    display.textContent = expression || "0";
+}
+
+function addNumber(value) {
+    if (value === ".") {
+        const currentNumber = expression.split(/[+\-*/%]/).pop();
+        if (currentNumber.includes(".")) return;
+    }
+
+    expression += value;
+    updateDisplay();
+}
+
+function addOperator(operator) {
+    if (!expression) return;
+
+    if (/[+\-*/%.]$/.test(expression)) {
+        expression = expression.slice(0, -1);
+    }
+
+    expression += operator;
+    updateDisplay();
+}
+
+function clearDisplay() {
+    expression = "";
+    updateDisplay();
+}
+
+function deleteLast() {
+    expression = expression.slice(0, -1);
+    updateDisplay();
+}
+
+function calculate() {
+    if (!expression || !/^[0-9+\-*/%.]+$/.test(expression)) {
+        display.textContent = "Invalid";
+        expression = "";
+        return;
+    }
+
+    try {
+        const result = Function(
+            '"use strict"; return (' + expression + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+            display.textContent = "Cannot divide by zero";
+            expression = "";
+            return;
+        }
+
+        expression = String(Number(result.toFixed(10)));
+        updateDisplay();
+
+    } catch (error) {
+        display.textContent = "Error";
+        expression = "";
+    }
+}
+
+function squareRoot() {
+    if (!expression) return;
+
+    const number = Number(expression);
+
+    if (number < 0 || !Number.isFinite(number)) {
+        display.textContent = "Invalid input";
+        expression = "";
+        return;
+    }
+
+    expression = String(Math.sqrt(number));
+    updateDisplay();
+}
 </script>
 
 </body>
