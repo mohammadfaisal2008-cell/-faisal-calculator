@@ -3,658 +3,481 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Faisal Calculator 6.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Mohammad Faisal — SY BSc IT student exploring web development, programming and technology.">
+<meta property="og:title" content="FAISAL | Beyond Limits">
+<meta property="og:description" content="A personal portfolio by Mohammad Faisal. Building one project at a time.">
+<meta property="og:type" content="website">
+<title>FAISAL | Beyond Limits</title>
+
 <style>
-:root{
- --bg:#080808;--panel:#151515;--key:#252525;
- --text:#fff;--muted:#aaa;--red:#ff3030;--border:#383838
-}
-body.light{
- --bg:#eee;--panel:#fff;--key:#e2e2e2;
- --text:#111;--muted:#555;--border:#ccc
+:root {
+  --bg:#090909;
+  --surface:#111;
+  --surface2:#181818;
+  --line:rgba(255,255,255,.10);
+  --text:#f5f5f5;
+  --muted:#a2a2a2;
+  --red:#ff2638;
+  --max:1120px;
+  --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{
- background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;padding:18px 12px;
- min-height:100vh;transition:.2s
+  background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.7;overflow-x:hidden;
 }
-.container{max-width:650px;margin:auto}
-header{text-align:center;margin-bottom:18px}
-header h1{color:var(--red);font-size:27px}
-header p{font-size:12px;color:var(--muted);margin-top:5px}
-button,input,select{font:inherit}
-button{
- border:0;background:var(--key);color:var(--text);
- padding:11px;border-radius:9px;cursor:pointer
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 82% 12%,rgba(255,38,56,.10),transparent 28%),
+  radial-gradient(circle at 8% 55%,rgba(255,38,56,.045),transparent 25%);
 }
-button:active{transform:scale(.97)}
-input,select{
- width:100%;padding:11px;margin:7px 0;
- background:var(--bg);color:var(--text);
- border:1px solid var(--border);border-radius:8px
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+.top-progress{
+  position:fixed;inset:0 auto auto 0;height:3px;width:0;
+  background:var(--red);z-index:2000;
 }
-label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
-.top{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
-.tabs button{font-size:11px;padding:12px 2px}
-.tabs button.active{background:var(--red);color:white}
-.panel{display:none;background:var(--panel);padding:14px;border:1px solid var(--border);border-radius:14px}
-.panel.active{display:block}
-.display{background:var(--bg);border:1px solid var(--border);padding:17px;border-radius:12px;margin-bottom:12px;min-height:105px;overflow:hidden}
-#expression{text-align:right;color:var(--muted);overflow-wrap:anywhere}
-#result{text-align:right;font-size:32px;margin-top:10px;overflow-wrap:anywhere}
-.status{color:var(--red);font-size:11px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.grid button{min-height:45px;padding:6px 2px;font-size:13px;font-weight:bold}
-.red,.action{background:var(--red);color:white}
-.operator{color:var(--red)}
-.wide{grid-column:span 2}
-.section{margin-top:15px}
-.section h3,h3{font-size:14px;color:var(--red);margin-bottom:9px}
-.history-list{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow:auto}
-.history-item{display:flex;justify-content:space-between;gap:8px;text-align:left;font-size:12px}
-.history-item span{overflow-wrap:anywhere}
-.action{width:100%;margin-top:9px}
-.output{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:9px;margin-top:10px;overflow-wrap:anywhere;min-height:42px;font-size:14px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
-canvas{width:100%;height:300px;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-top:12px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
-@media(max-width:380px){
- .tabs button{font-size:9px}
- .grid{gap:4px}
- .grid button{font-size:11px}
+header{
+  position:fixed;inset:0 0 auto;z-index:1000;
+  background:rgba(9,9,9,.88);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.2rem;font-weight:900;letter-spacing:.16em}
+.logo span,.accent{color:var(--red)}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{color:#c6c6c6;font-size:.91rem;transition:color .2s}
+.nav-links a:hover{color:var(--red)}
+.menu-btn{
+  display:none;color:white;border:1px solid var(--line);
+  background:var(--surface);border-radius:10px;padding:8px 12px;cursor:pointer;
+}
+section{padding:108px 0}
+.hero{
+  min-height:100svh;display:grid;align-items:center;
+  padding-top:130px;position:relative;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.35fr .65fr;
+  align-items:center;gap:50px;
+}
+.eyebrow{
+  color:var(--red);font-size:.76rem;font-weight:800;
+  letter-spacing:.28em;text-transform:uppercase;
+}
+h1{
+  font-size:clamp(3.3rem,8.7vw,7.1rem);line-height:.98;
+  letter-spacing:-.065em;margin:22px 0;font-weight:950;
+}
+h1 span{display:block;color:var(--red)}
+.role{color:#ddd;font-size:clamp(1.1rem,2.2vw,1.55rem);font-weight:600}
+.hero-copy{max-width:610px;color:var(--muted);margin:18px 0 30px;font-size:1.02rem}
+.actions{display:flex;flex-wrap:wrap;gap:13px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 20px;border:1px solid var(--line);border-radius:9px;
+  font-weight:750;transition:.25s;cursor:pointer;background:transparent;color:white;
+}
+.btn-primary{background:var(--red);border-color:var(--red);color:white}
+.btn:hover{
+  transform:translateY(-3px);border-color:var(--red);
+  box-shadow:0 12px 30px rgba(255,38,56,.16);
+}
+.hero-mark{
+  width:min(100%,330px);aspect-ratio:1;justify-self:end;
+  display:grid;place-items:center;position:relative;
+}
+.hero-mark::before,.hero-mark::after{
+  content:"";position:absolute;border:1px solid rgba(255,38,56,.38);
+  border-radius:50%;inset:5%;
+}
+.hero-mark::after{inset:15%;border-style:dashed;animation:spin 35s linear infinite}
+.monogram{
+  width:66%;aspect-ratio:1;display:grid;place-items:center;
+  border-radius:28px;background:linear-gradient(145deg,#242424,#101010);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 55px rgba(255,38,56,.13);
+  font-size:clamp(4rem,10vw,6.5rem);font-weight:950;letter-spacing:-.1em;
+}
+.monogram span{color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-note{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  color:#777;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.section-head{max-width:680px;margin-bottom:42px}
+.section-title{
+  font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;
+  letter-spacing:-.045em;margin:12px 0;
+}
+.section-sub{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+}
+.about-copy p{color:#b8b8b8;margin-bottom:15px}
+.about-copy p:last-child{margin-bottom:0}
+.fact-list{display:grid;gap:18px}
+.fact{
+  display:flex;justify-content:space-between;gap:15px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.fact:last-child{border:0;padding-bottom:0}
+.fact span:first-child{color:var(--muted)}
+.fact strong{text-align:right;font-size:.95rem}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:23px;transition:.25s;
+}
+.skill:hover{transform:translateY(-5px);border-color:rgba(255,38,56,.65)}
+.skill-num{color:var(--red);font-size:.76rem;font-weight:850;letter-spacing:.15em}
+.skill h3{margin:9px 0 4px;font-size:1.1rem}
+.skill p{color:var(--muted);font-size:.9rem}
+.learning-note{color:#8d8d8d;font-size:.85rem;margin-top:20px}
+.projects{background:#0e0e0e;border-block:1px solid rgba(255,255,255,.04)}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{
+  padding:28px;min-height:260px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;transition:.25s;
+}
+.project:hover{border-color:rgba(255,38,56,.6);transform:translateY(-4px)}
+.project.featured{
+  border-color:rgba(255,38,56,.45);
+  background:linear-gradient(145deg,rgba(255,38,56,.09),#111 60%);
+}
+.project-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.14em;
+}
+.project h3{font-size:1.4rem;margin:18px 0 8px}
+.project p{color:var(--muted);font-size:.94rem}
+.project-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:auto;padding-top:22px}
+.project-link{color:var(--red);font-weight:750}
+.project-link:hover{text-decoration:underline}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{
+  border-top:2px solid var(--red);background:var(--surface);
+  padding:22px;border-radius:0 0 13px 13px;
+}
+.step b{color:var(--red);font-size:.8rem;letter-spacing:.14em}
+.step h3{margin:10px 0 6px}
+.step p{color:var(--muted);font-size:.9rem}
+.contact-box{
+  text-align:center;padding:clamp(30px,6vw,65px);
+  border:1px solid rgba(255,38,56,.25);border-radius:22px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,38,56,.13),transparent 60%),#111;
+}
+.contact-box .section-sub{max-width:540px;margin:0 auto 25px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#777;font-size:.85rem}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-inner strong{color:var(--text)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:800px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-mark{width:210px;justify-self:start;grid-row:1;margin-bottom:10px}
+  .hero{padding-top:125px}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .journey-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .container{width:min(var(--max),calc(100% - 30px))}
+  nav{min-height:68px}
+  .menu-btn{display:inline-block}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    padding:22px 25px 26px;background:#101010;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:18px;
+  }
+  .nav-links.open{display:flex}
+  section{padding:78px 0}
+  .hero{min-height:auto;padding-bottom:95px}
+  .hero-mark{width:165px}
+  .skills-grid,.project-grid{grid-template-columns:1fr}
+  .panel,.project{padding:23px}
+  .scroll-note{bottom:25px}
 }
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<div class="top-progress" id="topProgress" aria-hidden="true"></div>
 
 <header>
-<h1>FAISAL CALCULATOR</h1>
-<p>VERSION 6.0 | PRO EDITION</p>
+<nav class="container" aria-label="Main navigation">
+<a class="logo" href="#home">FAISAL<span>.</span></a>
+<button class="menu-btn" id="menuBtn" type="button"
+aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#journey">Journey</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 </header>
 
-<div class="top">
-<button onclick="toggleTheme()">☀ / 🌙 Theme</button>
-<button onclick="exportCSV()">Export History CSV</button>
-</div>
+<main>
 
-<div class="tabs">
-<button class="active" onclick="showTab('calc',this)">Calculator</button>
-<button onclick="showTab('graph',this)">2D Graph</button>
-<button onclick="showTab('threeD',this)">3D Graph</button>
-<button onclick="showTab('solver',this)">Solver</button>
-<button onclick="showTab('tools',this)">Tools</button>
-</div>
-
-<!-- CALCULATOR -->
-<div class="panel active" id="calc">
-<div class="display">
-<div id="expression">0</div>
-<div id="result">0</div>
-<div class="status" id="status">DEG | READY</div>
-</div>
-
-<div class="grid">
-<button class="red" onclick="clearAll()">AC</button>
-<button onclick="backspace()">DEL</button>
-<button class="operator" onclick="append('%')">%</button>
-<button class="operator" onclick="append('/')">÷</button>
-<button onclick="append('(')">(</button>
-
-<button onclick="append('7')">7</button>
-<button onclick="append('8')">8</button>
-<button onclick="append('9')">9</button>
-<button class="operator" onclick="append('*')">×</button>
-<button onclick="append(')')">)</button>
-
-<button onclick="append('4')">4</button>
-<button onclick="append('5')">5</button>
-<button onclick="append('6')">6</button>
-<button class="operator" onclick="append('-')">−</button>
-<button class="operator" onclick="append('^')">xʸ</button>
-
-<button onclick="append('1')">1</button>
-<button onclick="append('2')">2</button>
-<button onclick="append('3')">3</button>
-<button class="operator" onclick="append('+')">+</button>
-<button onclick="append('.')">.</button>
-
-<button class="wide" onclick="append('0')">0</button>
-<button onclick="append('00')">00</button>
-<button class="red" onclick="calculate()">=</button>
-<button onclick="append('pi')">π</button>
-<button onclick="append('e')">e</button>
-
-<button onclick="scientific('sin')">sin</button>
-<button onclick="scientific('cos')">cos</button>
-<button onclick="scientific('tan')">tan</button>
-<button onclick="scientific('log')">log</button>
-<button onclick="scientific('ln')">ln</button>
-
-<button onclick="scientific('sqrt')">√</button>
-<button onclick="scientific('square')">x²</button>
-<button onclick="scientific('inverse')">1/x</button>
-<button onclick="scientific('factorial')">n!</button>
-<button onclick="scientific('abs')">|x|</button>
-
-<button onclick="scientific('exp')">eˣ</button>
-<button onclick="scientific('ten')">10ˣ</button>
-<button onclick="negate()">±</button>
-<button onclick="setAngle()" id="angleButton">DEG</button>
-<button onclick="memory('MC')">MC</button>
-<button onclick="memory('MR')">MR</button>
-<button onclick="memory('M+')">M+</button>
-<button onclick="memory('M-')">M-</button>
-<button class="wide" onclick="copyResult()">Copy Result</button>
-</div>
-
-<div class="section">
-<h3>CALCULATION HISTORY</h3>
-<div id="history" class="history-list"></div>
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div class="hero-content">
+<div class="eyebrow">Welcome to my digital world</div>
+<h1>MOHAMMAD<br><span>FAISAL.</span></h1>
+<div class="role">SY BSc IT Student <span class="accent">|</span> <span id="typedRole">Aspiring Developer</span></div>
+<p class="hero-copy">
+Curious about technology. Passionate about learning.
+I'm building my programming foundation and turning curiosity
+into practical projects — one line of code at a time.
+</p>
+<div class="actions">
+<a class="btn btn-primary" href="#projects">Explore my work ↗</a>
+<a class="btn" href="#contact">Get in touch</a>
 </div>
 </div>
+<div class="hero-mark" aria-label="MF monogram">
+<div class="monogram">M<span>F</span></div>
+</div>
+</div>
+<div class="scroll-note">Scroll to explore ↓</div>
+</section>
 
-<!-- 2D GRAPH -->
-<div class="panel" id="graph">
-<h3>2D FUNCTION GRAPH</h3>
-<label>Function of x</label>
-<input id="graphInput" value="x^2">
-<div class="row">
-<div><label>X minimum</label><input id="xmin" type="number" value="-10"></div>
-<div><label>X maximum</label><input id="xmax" type="number" value="10"></div>
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow">Get to know me</div>
+<h2 class="section-title">A little about <span class="accent">me.</span></h2>
+<p class="section-sub">A student, a curious mind, and a work in progress.</p>
 </div>
-<div class="row">
-<button onclick="zoomGraph(.7)">Zoom In +</button>
-<button onclick="zoomGraph(1.4)">Zoom Out −</button>
+<div class="about-grid">
+<div class="panel about-copy reveal">
+<p>Hello! I'm Mohammad Faisal, an SY BSc IT student at Vidyalankar School of Information Technology, Mumbai.</p>
+<p>My interest in technology began with a simple question: how does a phone work? That curiosity pushed me to explore computers, programming and web development.</p>
+<p>I'm at the beginning of my developer journey. I believe in learning the fundamentals, practising consistently and improving through real projects.</p>
 </div>
-<button class="action" onclick="drawGraph()">Plot Graph</button>
-<canvas id="graphCanvas" width="600" height="300"></canvas>
-<p class="small">Examples: x^2, sin(x), cos(x), sqrt(x), log(x). Use DEG/RAD mode for trigonometry.</p>
+<div class="panel reveal">
+<div class="fact-list">
+<div class="fact"><span>Education</span><strong>SY BSc IT</strong></div>
+<div class="fact"><span>College</span><strong>VSIT, Mumbai</strong></div>
+<div class="fact"><span>Focus</span><strong>Web development</strong></div>
+<div class="fact"><span>Mindset</span><strong>Always learning</strong></div>
 </div>
+</div>
+</div>
+</div>
+</section>
 
-<!-- 3D GRAPH -->
-<div class="panel" id="threeD">
-<h3>3D SURFACE GRAPH</h3>
-<label>Function z = f(x,y)</label>
-<input id="surfaceInput" value="x^2+y^2">
-<div class="row">
-<div><label>Minimum</label><input id="surfaceMin" type="number" value="-4"></div>
-<div><label>Maximum</label><input id="surfaceMax" type="number" value="4"></div>
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow">What I'm learning</div>
+<h2 class="section-title">My <span class="accent">toolkit.</span></h2>
+<p class="section-sub">The foundations I'm developing as I grow into software development.</p>
 </div>
-<button class="action" onclick="draw3D()">Generate 3D Surface</button>
-<canvas id="surfaceCanvas" width="600" height="350"></canvas>
-<p class="small">Examples: x^2+y^2, x*y, sin(x)*cos(y). This is a projected 3D surface visualization.</p>
+<div class="skills-grid">
+<article class="skill reveal"><div class="skill-num">01 / STRUCTURE</div><h3>HTML5</h3><p>Creating clear, semantic website structure.</p></article>
+<article class="skill reveal"><div class="skill-num">02 / DESIGN</div><h3>CSS3</h3><p>Practising layouts, responsive design and styling.</p></article>
+<article class="skill reveal"><div class="skill-num">03 / INTERACTION</div><h3>JavaScript</h3><p>Learning the basics of interactive web pages.</p></article>
+<article class="skill reveal"><div class="skill-num">04 / PROGRAMMING</div><h3>Python</h3><p>Building programming and problem-solving fundamentals.</p></article>
+<article class="skill reveal"><div class="skill-num">05 / WORKFLOW</div><h3>Git & GitHub</h3><p>Practising version control and publishing projects.</p></article>
+<article class="skill reveal"><div class="skill-num">06 / THINKING</div><h3>Problem Solving</h3><p>Learning to break problems into smaller steps.</p></article>
 </div>
+<p class="learning-note reveal">Note: These are learning areas, not claims of professional-level expertise. I'll update this section as my skills improve.</p>
+</div>
+</section>
 
-<!-- SOLVER -->
-<div class="panel" id="solver">
-<h3>IMPROVED EQUATION SOLVER</h3>
-<p class="small">Find approximate real roots of f(x) = 0.</p>
-<label>Expression</label>
-<input id="equationInput" value="x^2-9">
-<div class="row">
-<div><label>Minimum x</label><input id="solveMin" type="number" value="-10"></div>
-<div><label>Maximum x</label><input id="solveMax" type="number" value="10"></div>
-</div>
-<button class="action" onclick="solveEquation()">Find Roots</button>
-<div class="output" id="solverOutput">Solutions appear here.</div>
-</div>
-
-<!-- TOOLS -->
-<div class="panel" id="tools">
-<h3>UNIT CONVERTER</h3>
-<label>Category</label>
-<select id="unitCategory" onchange="updateUnits()">
-<option value="length">Length</option>
-<option value="mass">Mass</option>
-<option value="temperature">Temperature</option>
-<option value="speed">Speed</option>
-<option value="time">Time</option>
-</select>
-<label>Value</label>
-<input id="unitValue" type="number" value="1">
-<div class="row">
-<div><label>From</label><select id="unitFrom"></select></div>
-<div><label>To</label><select id="unitTo"></select></div>
-</div>
-<button class="action" onclick="convertUnit()">Convert Units</button>
-<div class="output" id="unitOutput">Conversion result appears here.</div>
-
-<hr style="border-color:var(--border);margin:18px 0">
-
-<h3>LIVE CURRENCY CONVERTER</h3>
-<label>Amount</label>
-<input type="number" id="currencyAmount" value="1">
-<div class="row">
-<div>
-<label>From</label>
-<select id="currencyFrom">
-<option>USD</option><option>INR</option><option>EUR</option>
-<option>GBP</option><option>AED</option><option>JPY</option>
-<option>AUD</option><option>CAD</option><option>SGD</option>
-<option>CHF</option>
-</select>
-</div>
-<div>
-<label>To</label>
-<select id="currencyTo">
-<option>INR</option><option>USD</option><option>EUR</option>
-<option>GBP</option><option>AED</option><option>JPY</option>
-<option>AUD</option><option>CAD</option><option>SGD</option>
-<option>CHF</option>
-</select>
-</div>
-</div>
-<button class="action" onclick="convertCurrency()">Get Live Exchange Rate</button>
-<div class="output" id="currencyOutput">Internet connection required for live rates.</div>
-<p class="small" id="currencyTime"></p>
-
-<hr style="border-color:var(--border);margin:18px 0">
-
-<h3>DATE DIFFERENCE CALCULATOR</h3>
-<label>Start date</label>
-<input type="date" id="dateStart">
-<label>End date</label>
-<input type="date" id="dateEnd">
-<button class="action" onclick="calculateDate()">Calculate Difference</button>
-<div class="output" id="dateOutput">Select two dates.</div>
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow">Selected work</div>
+<h2 class="section-title">Projects in <span class="accent">progress.</span></h2>
+<p class="section-sub">Things I've built while learning web development and programming.</p>
 </div>
 
-<footer>Built by Faisal | Beyond Limits</footer>
+<div class="project-grid">
+
+<article class="project featured reveal">
+<div class="project-top"><span>PROJECT 01</span><span>VERSION 6.0</span></div>
+<h3>Faisal Calculator — Pro Edition</h3>
+<p>
+An advanced calculator built using HTML, CSS and JavaScript.
+Features include scientific calculations, DEG/RAD modes,
+2D graph plotting, 3D surface graphs, equation solving,
+unit conversion, currency conversion, calculation history
+and CSV export.
+</p>
+<div class="project-links">
+<a class="project-link" href="https://mohammadfaisal2008-cell.github.io/-faisal-calculator/" target="_blank" rel="noopener noreferrer">Live Calculator ↗</a>
+<a class="project-link" href="https://github.com/mohammadfaisal2008-cell/-faisal-calculator" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
 </div>
+</article>
+
+<article class="project reveal">
+<div class="project-top"><span>PROJECT 02</span><span>LIVE</span></div>
+<h3>Faisal — Personal Portfolio</h3>
+<p>
+A responsive personal portfolio showcasing my learning journey,
+skills, projects and interest in technology. Built using HTML,
+CSS and JavaScript and published with GitHub Pages.
+</p>
+<div class="project-links">
+<a class="project-link" href="https://mohammadfaisal2008-cell.github.io/faisal-portfolio/" target="_blank" rel="noopener noreferrer">Live Website ↗</a>
+<a class="project-link" href="https://github.com/mohammadfaisal2008-cell/faisal-portfolio" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
+</div>
+</article>
+
+<article class="project reveal">
+<div class="project-top"><span>PROJECT 03</span><span>COMING SOON</span></div>
+<h3>More to Build</h3>
+<p>
+My developer journey continues. I'm strengthening my programming
+fundamentals and preparing to build more practical projects.
+</p>
+<div class="project-links">
+<a class="project-link" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">Explore My GitHub ↗</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+<div class="container">
+<div class="section-head reveal">
+<div class="eyebrow">The process</div>
+<h2 class="section-title">Beyond <span class="accent">limits.</span></h2>
+<p class="section-sub">Every expert was once a beginner. This is my journey so far.</p>
+</div>
+<div class="journey-grid">
+<article class="step reveal"><b>01 — CURIOSITY</b><h3>The beginning</h3><p>A question about how everyday technology works sparked my interest in IT.</p></article>
+<article class="step reveal"><b>02 — FIRST BUILD</b><h3>My first website</h3><p>Created and published a personal portfolio using HTML, CSS and JavaScript.</p></article>
+<article class="step reveal"><b>03 — BUILDING</b><h3>Calculator project</h3><p>Developed an advanced calculator and expanded it with scientific and other useful tools.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="contact-box reveal">
+<div class="eyebrow">LET'S CONNECT</div>
+<h2 class="section-title">Let's build <span class="accent">something.</span></h2>
+<p class="section-sub">Have an opportunity, idea or project? Feel free to connect with me.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=khanmohammadfaisal2008@gmail.com" target="_blank" rel="noopener noreferrer">✉ Email Me</a>
+<button class="btn" id="copyEmail" type="button">Copy Email</button>
+<a class="btn" href="https://github.com/mohammadfaisal2008-cell" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn" href="https://www.linkedin.com/in/mohammad-faisal-khan-785110373/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+<p class="learning-note">Email: khanmohammadfaisal2008@gmail.com</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+<span>© <span id="year"></span> <strong>FAISAL</strong> — <span class="accent">BEYOND LIMITS.</span></span>
+<span>Built with curiosity & determination.</span>
+</div>
+</footer>
 
 <script>
-let expression="";
-let memoryValue=0;
-let angleMode=localStorage.getItem("faisalAngle6")||"DEG";
-let history=JSON.parse(localStorage.getItem("faisalHistory6")||"[]");
-const $=id=>document.getElementById(id);
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-function format(n){
- if(!Number.isFinite(n))throw Error("Math Error");
- return Number(n.toPrecision(12)).toString();
-}
-
-/* MATHEMATICAL PARSER */
-function evaluate(input,vars={}){
- let s=input.replace(/\s/g,"");
- let tokens=s.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^%]/g);
- if(!tokens||tokens.join("")!==s)throw Error("Invalid expression");
- let i=0;
-
- function primary(){
-  let t=tokens[i++];
-  if(t===undefined)throw Error("Unexpected end");
-  if(t==="+")return unary();
-  if(t==="-")return -unary();
-  if(t==="("){
-   let v=add();
-   if(tokens[i++]!==")")throw Error("Missing bracket");
-   return v;
-  }
-  if(t==="pi")return Math.PI;
-  if(t==="e")return Math.E;
-  if(t==="x"||t==="y"){
-   if(vars[t]===undefined)throw Error("Variable unavailable");
-   return vars[t];
-  }
-  if(["sin","cos","tan","sqrt","log","ln","abs"].includes(t)){
-   if(tokens[i++]!=="(")throw Error("Use function brackets");
-   let v=add();
-   if(tokens[i++]!==")")throw Error("Missing bracket");
-   let a=angleMode==="DEG"?v*Math.PI/180:v;
-   switch(t){
-    case "sin":return Math.sin(a);
-    case "cos":return Math.cos(a);
-    case "tan":return Math.tan(a);
-    case "sqrt":return Math.sqrt(v);
-    case "log":return Math.log10(v);
-    case "ln":return Math.log(v);
-    case "abs":return Math.abs(v);
-   }
-  }
-  let n=Number(t);
-  if(!Number.isFinite(n))throw Error("Invalid number");
-  return n;
- }
- function power(){
-  let v=primary();
-  if(tokens[i]==="^"){i++;v=Math.pow(v,unary())}
-  return v;
- }
- function unary(){return power()}
- function multiply(){
-  let v=power();
-  while(["*","/","%"].includes(tokens[i])){
-   let op=tokens[i++],r=power();
-   if(op==="*")v*=r;
-   if(op==="/")v/=r;
-   if(op==="%")v%=r;
-  }
-  return v;
- }
- function add(){
-  let v=multiply();
-  while(tokens[i]==="+"||tokens[i]==="-"){
-   let op=tokens[i++],r=multiply();
-   v=op==="+"?v+r:v-r;
-  }
-  return v;
- }
- let ans=add();
- if(i!==tokens.length||!Number.isFinite(ans))throw Error("Math Error");
- return ans;
-}
-
-/* CALCULATOR */
-function update(){
- $("expression").textContent=expression||"0";
- $("status").textContent=angleMode+" | "+(expression?"CALCULATING":"READY");
- try{$("result").textContent=expression?format(evaluate(expression)):"0"}
- catch{$("result").textContent=""}
-}
-function append(v){expression+=v;update()}
-function clearAll(){expression="";update()}
-function backspace(){expression=expression.slice(0,-1);update()}
-function currentValue(){
- if(!expression)throw Error("Enter a number");
- return evaluate(expression);
-}
-function calculate(){
- try{
-  let old=expression,ans=format(currentValue());
-  expression=ans;addHistory(old,ans);update();
-  $("status").textContent="SUCCESS";
- }catch{$("result").textContent="Math Error";$("status").textContent="ERROR"}
-}
-function scientific(fn){
- try{
-  let x=currentValue(),a=angleMode==="DEG"?x*Math.PI/180:x,v;
-  switch(fn){
-   case "sin":v=Math.sin(a);break;
-   case "cos":v=Math.cos(a);break;
-   case "tan":v=Math.tan(a);break;
-   case "sqrt":v=Math.sqrt(x);break;
-   case "square":v=x*x;break;
-   case "inverse":v=1/x;break;
-   case "log":v=Math.log10(x);break;
-   case "ln":v=Math.log(x);break;
-   case "abs":v=Math.abs(x);break;
-   case "exp":v=Math.exp(x);break;
-   case "ten":v=Math.pow(10,x);break;
-   case "factorial":
-    if(x<0||!Number.isInteger(x)||x>170)throw Error();
-    v=1;for(let j=2;j<=x;j++)v*=j;break;
-  }
-  let old=fn+"("+expression+")";
-  expression=format(v);addHistory(old,expression);update();
- }catch{$("result").textContent="Math Error"}
-}
-function negate(){
- try{expression=format(-currentValue());update()}
- catch{append("-")}
-}
-function setAngle(){
- angleMode=angleMode==="DEG"?"RAD":"DEG";
- localStorage.setItem("faisalAngle6",angleMode);
- $("angleButton").textContent=angleMode;update();
-}
-function memory(action){
- try{
-  if(action==="MC")memoryValue=0;
-  if(action==="MR"){expression+=format(memoryValue);update()}
-  if(action==="M+")memoryValue+=currentValue();
-  if(action==="M-")memoryValue-=currentValue();
-  $("status").textContent="MEMORY: "+format(memoryValue);
- }catch{$("status").textContent="MEMORY ERROR"}
-}
-function addHistory(a,b){
- history.unshift({a,b});
- history=history.slice(0,100);
- localStorage.setItem("faisalHistory6",JSON.stringify(history));
- renderHistory();
-}
-function renderHistory(){
- let box=$("history");box.innerHTML="";
- if(!history.length){box.textContent="No history yet.";return}
- history.forEach(item=>{
-  let b=document.createElement("button");
-  b.className="history-item";
-  let l=document.createElement("span"),r=document.createElement("strong");
-  l.textContent=item.a;r.textContent="= "+item.b;
-  b.append(l,r);b.onclick=()=>{expression=item.b;update()};
-  box.append(b);
- });
-}
-function clearHistory(){
- history=[];localStorage.removeItem("faisalHistory6");renderHistory();
-}
-async function copyResult(){
- try{await navigator.clipboard.writeText($("result").textContent);$("status").textContent="COPIED!"}
- catch{$("status").textContent="COPY NOT AVAILABLE"}
-}
-function toggleTheme(){
- document.body.classList.toggle("light");
- localStorage.setItem("faisalTheme6",document.body.classList.contains("light")?"light":"dark");
-}
-function exportCSV(){
- if(!history.length){alert("No history to export.");return}
- let rows=[["Expression","Result"],...history.map(h=>[h.a,h.b])];
- let csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
- let url=URL.createObjectURL(blob);
- let a=document.createElement("a");
- a.href=url;a.download="Faisal-Calculator-History.csv";a.click();
- URL.revokeObjectURL(url);
-}
-
-/* TABS */
-function showTab(id,button){
- document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- $(id).classList.add("active");button.classList.add("active");
- if(id==="graph")drawGraph();
- if(id==="threeD")draw3D();
-}
-
-/* 2D GRAPH */
-function drawGraph(){
- let c=$("graphCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;
- let min=Number($("xmin").value),max=Number($("xmax").value);
- ctx.clearRect(0,0,w,h);
- if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max)return;
- let sx=w/(max-min),sy=25,cx=-min*sx,cy=h/2;
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--border");
- for(let x=0;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
- for(let y=0;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- ctx.strokeStyle="#ff3030";ctx.lineWidth=1.5;
- ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
- if(cx>=0&&cx<=w){ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke()}
- ctx.beginPath();ctx.lineWidth=2;
- let started=false;
- for(let px=0;px<w;px++){
-  try{
-   let x=min+px/sx,y=evaluate($("graphInput").value,{x});
-   let py=cy-y*sy;
-   if(!Number.isFinite(py)||Math.abs(py)>10000){started=false;continue}
-   if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py);
-  }catch{started=false}
- }
- ctx.stroke();
-}
-function zoomGraph(f){
- let min=Number($("xmin").value),max=Number($("xmax").value);
- let mid=(min+max)/2,half=(max-min)*f/2;
- $("xmin").value=mid-half;$("xmax").value=mid+half;drawGraph();
-}
-
-/* 3D SURFACE */
-function draw3D(){
- let c=$("surfaceCanvas"),ctx=c.getContext("2d");
- let w=c.width,h=c.height;
- ctx.clearRect(0,0,w,h);
- let min=Number($("surfaceMin").value),max=Number($("surfaceMax").value);
- if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max){
-  ctx.fillStyle="red";ctx.fillText("Invalid range",20,25);return;
- }
- const N=30,points=[];
- let maxZ=0;
- for(let i=0;i<=N;i++){
-  points[i]=[];
-  for(let j=0;j<=N;j++){
-   let x=min+(max-min)*i/N,y=min+(max-min)*j/N,z;
-   try{z=evaluate($("surfaceInput").value,{x,y})}
-   catch{z=NaN}
-   if(Number.isFinite(z))maxZ=Math.max(maxZ,Math.abs(z));
-   points[i][j]={x,y,z};
-  }
- }
- let scale=140/Math.max(1,maxZ);
- function project(p){
-  return {
-   x:w/2+(p.x-p.y)*25,
-   y:h/2+(p.x+p.y)*12-p.z*scale
-  };
- }
- ctx.lineWidth=1;
- for(let i=0;i<=N;i++){
-  for(let j=0;j<=N;j++){
-   let p=points[i][j];
-   if(!Number.isFinite(p.z))continue;
-   let a=project(p);
-   if(j<N&&Number.isFinite(points[i][j+1].z)){
-    let b=project(points[i][j+1]);
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-    ctx.strokeStyle="#ff3030";ctx.stroke();
-   }
-   if(i<N&&Number.isFinite(points[i+1][j].z)){
-    let b=project(points[i+1][j]);
-    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-    ctx.strokeStyle="#777";ctx.stroke();
-   }
-  }
- }
- ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--text");
- ctx.font="12px Arial";ctx.fillText("3D surface: z = f(x,y)",12,20);
-}
-
-/* EQUATION SOLVER */
-function solveEquation(){
- try{
-  let f=$("equationInput").value;
-  let min=Number($("solveMin").value),max=Number($("solveMax").value);
-  if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max)throw Error("Invalid interval");
-  let roots=[],steps=5000,step=(max-min)/steps;
-  let lastX=min,lastY=evaluate(f,{x:min});
-  for(let j=1;j<=steps;j++){
-   let x=min+j*step,y;
-   try{y=evaluate(f,{x})}catch{lastX=x;lastY=NaN;continue}
-   if(Number.isFinite(lastY)&&lastY*y<=0){
-    let lo=lastX,hi=x,fl=lastY;
-    for(let k=0;k<65;k++){
-     let mid=(lo+hi)/2,fm=evaluate(f,{x:mid});
-     if(Math.abs(fm)<1e-12){lo=hi=mid;break}
-     if(fl*fm<=0)hi=mid;else{lo=mid;fl=fm}
-    }
-    let root=(lo+hi)/2;
-    if(!roots.some(r=>Math.abs(r-root)<1e-5))roots.push(root);
-   }
-   if(Math.abs(y)<1e-10&&!roots.some(r=>Math.abs(r-x)<1e-5))roots.push(x);
-   lastX=x;lastY=y;
-  }
-  $("solverOutput").textContent=roots.length?
-   "Approximate real roots: "+roots.map(r=>"x = "+format(r)).join(" | "):
-   "No roots detected. Try a wider interval.";
- }catch(e){$("solverOutput").textContent="Error: "+e.message}
-}
-
-/* UNIT CONVERTER */
-const unitData={
- length:{units:["Meter","Kilometer","Centimeter","Millimeter","Mile","Foot","Inch"],factors:[1,1000,.01,.001,1609.344,.3048,.0254]},
- mass:{units:["Kilogram","Gram","Milligram","Pound","Ounce"],factors:[1,.001,.000001,.45359237,.028349523125]},
- speed:{units:["m/s","km/h","mph"],factors:[1,1/3.6,.44704]},
- time:{units:["Second","Minute","Hour","Day"],factors:[1,60,3600,86400]},
- temperature:{units:["Celsius","Fahrenheit","Kelvin"]}
-};
-function updateUnits(){
- let data=unitData[$("unitCategory").value];
- ["unitFrom","unitTo"].forEach(id=>{
-  $(id).innerHTML="";
-  data.units.forEach(u=>{
-   let o=document.createElement("option");o.value=u;o.textContent=u;$(id).append(o);
-  });
- });
- if(data.units.length>1)$("unitTo").selectedIndex=1;
-}
-function convertUnit(){
- try{
-  let value=Number($("unitValue").value);
-  if(!Number.isFinite(value))throw Error("Invalid value");
-  let category=$("unitCategory").value;
-  let from=$("unitFrom").value,to=$("unitTo").value,answer;
-  if(category==="temperature"){
-   let c=from==="Celsius"?value:from==="Fahrenheit"?(value-32)*5/9:value-273.15;
-   answer=to==="Celsius"?c:to==="Fahrenheit"?c*9/5+32:c+273.15;
-  }else{
-   let d=unitData[category];
-   answer=value*d.factors[d.units.indexOf(from)]/d.factors[d.units.indexOf(to)];
-  }
-  $("unitOutput").textContent=value+" "+from+" = "+format(answer)+" "+to;
- }catch(e){$("unitOutput").textContent="Error: "+e.message}
-}
-
-/* LIVE CURRENCY */
-async function convertCurrency(){
- let amount=Number($("currencyAmount").value);
- let from=$("currencyFrom").value,to=$("currencyTo").value;
- let output=$("currencyOutput");
- if(!Number.isFinite(amount)){output.textContent="Enter a valid amount.";return}
- output.textContent="Fetching latest exchange rate...";
- try{
-  let response=await fetch("https://open.er-api.com/v6/latest/"+encodeURIComponent(from));
-  if(!response.ok)throw Error("Network error");
-  let data=await response.json();
-  if(data.result!=="success"||!data.rates[to])throw Error("Rate unavailable");
-  let rate=data.rates[to],converted=amount*rate;
-  output.textContent=amount+" "+from+" = "+converted.toFixed(4)+" "+to+
-   " | Rate: 1 "+from+" = "+rate+" "+to;
-  $("currencyTime").textContent="Rate data date: "+data.time_last_update_utc+
-   ". Rates may be delayed; verify before making financial transactions.";
- }catch(e){
-  output.textContent="Unable to get live rates. Check your internet connection and try again.";
-  $("currencyTime").textContent="Currency service may be temporarily unavailable.";
- }
-}
-
-/* DATE CALCULATOR */
-function calculateDate(){
- let a=$("dateStart").value,b=$("dateEnd").value;
- if(!a||!b){$("dateOutput").textContent="Select both dates.";return}
- let start=new Date(a+"T00:00:00Z"),end=new Date(b+"T00:00:00Z");
- let days=Math.abs(Math.round((end-start)/86400000));
- $("dateOutput").textContent=days+" days ("+Math.floor(days/7)+" weeks and "+days%7+" days).";
-}
-
-/* KEYBOARD */
-document.addEventListener("keydown",e=>{
- if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
- if(/^[0-9.]$/.test(e.key))append(e.key);
- else if(["+","-","*","/","(",")","%","^"].includes(e.key))append(e.key);
- else if(e.key==="Enter"||e.key==="="){e.preventDefault();calculate()}
- else if(e.key==="Backspace")backspace();
- else if(e.key==="Escape")clearAll();
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  menuBtn.textContent = isOpen ? "✕" : "☰";
 });
 
-/* INITIAL SETUP */
-if(localStorage.getItem("faisalTheme6")==="light")document.body.classList.add("light");
-$("angleButton").textContent=angleMode;
-renderHistory();
-update();
-updateUnits();
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open navigation");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// Reveal animations
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealItems.forEach(item => revealObserver.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add("visible"));
+}
+
+// Scroll progress
+const progressBar = document.getElementById("topProgress");
+
+function updateProgress() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = progress + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Copy email
+document.getElementById("copyEmail").addEventListener("click", async function() {
+  const email = "khanmohammadfaisal2008@gmail.com";
+
+  try {
+    await navigator.clipboard.writeText(email);
+    this.textContent = "Copied!";
+  } catch (error) {
+    this.textContent = email;
+  }
+
+  setTimeout(() => {
+    this.textContent = "Copy Email";
+  }, 2000);
+});
 </script>
+
 </body>
 </html>
