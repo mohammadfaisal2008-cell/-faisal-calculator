@@ -66,6 +66,11 @@ label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
 .history-list{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow:auto}
 .history-item{display:flex;justify-content:space-between;gap:8px;text-align:left;font-size:12px}
 .history-item span{overflow-wrap:anywhere}
+.history-controls{display:flex;gap:8px;margin:10px 0}
+.clear-history{
+ flex:1;background:#ff3030;color:white;font-size:12px;
+ font-weight:bold;padding:12px
+}
 .action{width:100%;margin-top:9px}
 .output{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:9px;margin-top:10px;overflow-wrap:anywhere;min-height:42px;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -167,6 +172,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 
 <div class="section">
 <h3>CALCULATION HISTORY</h3>
+
+<div class="history-controls">
+<button class="clear-history" onclick="clearHistory()">CLEAR HISTORY</button>
+</div>
+
 <div id="history" class="history-list"></div>
 </div>
 </div>
@@ -439,9 +449,24 @@ function renderHistory(){
   box.append(b);
  });
 }
+
+/* CLEAR HISTORY */
 function clearHistory(){
- history=[];localStorage.removeItem("faisalHistory6");renderHistory();
+ if(!history.length){
+  alert("There is no calculation history to clear.");
+  return;
+ }
+
+ if(!confirm("Are you sure you want to clear all calculation history? This cannot be undone.")){
+  return;
+ }
+
+ history=[];
+ localStorage.removeItem("faisalHistory6");
+ renderHistory();
+ $("status").textContent="HISTORY CLEARED";
 }
+
 async function copyResult(){
  try{
   await navigator.clipboard.writeText($("result").textContent);
