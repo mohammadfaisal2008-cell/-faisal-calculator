@@ -3,8 +3,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Faisal Calculator 6.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="QUANTIX Scientific Calculator — scientific calculations, graphs, equation solving and unit conversion.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QUANTIX">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>QUANTIX Scientific Calculator</title>
+
 <style>
 :root{
  --bg:#080808;--panel:#151515;--key:#252525;
@@ -22,7 +30,7 @@ body{
 }
 .container{max-width:650px;margin:auto}
 header{text-align:center;margin-bottom:18px}
-header h1{color:var(--red);font-size:27px}
+header h1{color:var(--red);font-size:30px;letter-spacing:3px}
 header p{font-size:12px;color:var(--muted);margin-top:5px}
 button,input,select{font:inherit}
 button{
@@ -37,6 +45,8 @@ input,select{
 }
 label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
 .top{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+.top button{flex:1;font-size:12px}
+.install-button{display:none;width:100%;margin-bottom:12px;background:var(--red);color:white;font-weight:bold}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
 .tabs button{font-size:11px;padding:12px 2px}
 .tabs button.active{background:var(--red);color:white}
@@ -69,13 +79,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <header>
-<h1>FAISAL CALCULATOR</h1>
-<p>VERSION 6.0 | PRO EDITION</p>
+<h1>QUANTIX</h1>
+<p>SCIENTIFIC CALCULATOR | PRO EDITION</p>
+<p>CALCULATE BEYOND LIMITS.</p>
 </header>
+
+<button class="install-button" id="installButton" onclick="installApp()">Install QUANTIX App</button>
 
 <div class="top">
 <button onclick="toggleTheme()">☀ / 🌙 Theme</button>
@@ -90,7 +104,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 <button onclick="showTab('tools',this)">Tools</button>
 </div>
 
-<!-- CALCULATOR -->
 <div class="panel active" id="calc">
 <div class="display">
 <div id="expression">0</div>
@@ -158,7 +171,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 </div>
 </div>
 
-<!-- 2D GRAPH -->
 <div class="panel" id="graph">
 <h3>2D FUNCTION GRAPH</h3>
 <label>Function of x</label>
@@ -176,7 +188,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 <p class="small">Examples: x^2, sin(x), cos(x), sqrt(x), log(x). Use DEG/RAD mode for trigonometry.</p>
 </div>
 
-<!-- 3D GRAPH -->
 <div class="panel" id="threeD">
 <h3>3D SURFACE GRAPH</h3>
 <label>Function z = f(x,y)</label>
@@ -190,9 +201,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 <p class="small">Examples: x^2+y^2, x*y, sin(x)*cos(y). This is a projected 3D surface visualization.</p>
 </div>
 
-<!-- SOLVER -->
 <div class="panel" id="solver">
-<h3>IMPROVED EQUATION SOLVER</h3>
+<h3>EQUATION SOLVER</h3>
 <p class="small">Find approximate real roots of f(x) = 0.</p>
 <label>Expression</label>
 <input id="equationInput" value="x^2-9">
@@ -204,7 +214,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 <div class="output" id="solverOutput">Solutions appear here.</div>
 </div>
 
-<!-- TOOLS -->
 <div class="panel" id="tools">
 <h3>UNIT CONVERTER</h3>
 <label>Category</label>
@@ -264,7 +273,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}
 <div class="output" id="dateOutput">Select two dates.</div>
 </div>
 
-<footer>Built by Faisal | Beyond Limits</footer>
+<footer>QUANTIX | CALCULATE BEYOND LIMITS.</footer>
 </div>
 
 <script>
@@ -434,8 +443,10 @@ function clearHistory(){
  history=[];localStorage.removeItem("faisalHistory6");renderHistory();
 }
 async function copyResult(){
- try{await navigator.clipboard.writeText($("result").textContent);$("status").textContent="COPIED!"}
- catch{$("status").textContent="COPY NOT AVAILABLE"}
+ try{
+  await navigator.clipboard.writeText($("result").textContent);
+  $("status").textContent="COPIED!";
+ }catch{$("status").textContent="COPY NOT AVAILABLE"}
 }
 function toggleTheme(){
  document.body.classList.toggle("light");
@@ -448,7 +459,7 @@ function exportCSV(){
  let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
- a.href=url;a.download="Faisal-Calculator-History.csv";a.click();
+ a.href=url;a.download="QUANTIX-History.csv";a.click();
  URL.revokeObjectURL(url);
 }
 
@@ -552,7 +563,8 @@ function solveEquation(){
   let lastX=min,lastY=evaluate(f,{x:min});
   for(let j=1;j<=steps;j++){
    let x=min+j*step,y;
-   try{y=evaluate(f,{x})}catch{lastX=x;lastY=NaN;continue}
+   try{y=evaluate(f,{x})}
+   catch{lastX=x;lastY=NaN;continue}
    if(Number.isFinite(lastY)&&lastY*y<=0){
     let lo=lastX,hi=x,fl=lastY;
     for(let k=0;k<65;k++){
@@ -585,7 +597,8 @@ function updateUnits(){
  ["unitFrom","unitTo"].forEach(id=>{
   $(id).innerHTML="";
   data.units.forEach(u=>{
-   let o=document.createElement("option");o.value=u;o.textContent=u;$(id).append(o);
+   let o=document.createElement("option");
+   o.value=u;o.textContent=u;$(id).append(o);
   });
  });
  if(data.units.length>1)$("unitTo").selectedIndex=1;
@@ -648,6 +661,41 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="Backspace")backspace();
  else if(e.key==="Escape")clearAll();
 });
+
+/* PWA INSTALL */
+let deferredInstallPrompt=null;
+const installButton=$("installButton");
+
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ installButton.style.display="block";
+});
+
+async function installApp(){
+ if(!deferredInstallPrompt){
+  alert("If installation is available, open your browser menu and choose Add to Home screen or Install app.");
+  return;
+ }
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ installButton.style.display="none";
+}
+
+window.addEventListener("appinstalled",()=>{
+ installButton.style.display="none";
+ deferredInstallPrompt=null;
+});
+
+/* REGISTER SERVICE WORKER */
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .then(()=>console.log("QUANTIX service worker registered."))
+   .catch(error=>console.log("Service worker registration failed:",error));
+ });
+}
 
 /* INITIAL SETUP */
 if(localStorage.getItem("faisalTheme6")==="light")document.body.classList.add("light");
